@@ -61,7 +61,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-file-earmark-ppt-fill',
     iconColor: '#ea580c',
     seoTitle: 'Convert PDF to PowerPoint (PPTX) Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.PDF_TO_EXCEL,

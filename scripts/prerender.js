@@ -40,6 +40,14 @@ const ROUTES = [
     body: 'Transform PDF documents into editable Word (.docx) files with automatic heading detection or exact visual page layout directly inside your browser without uploading private files.',
   },
   {
+    slug: 'pdf-to-ppt',
+    title: 'Convert PDF to PowerPoint (PPTX) Online Free — SnapCat',
+    description:
+      'Convert PDF pages into editable Microsoft PowerPoint (.pptx) presentations 100% locally in your browser with zero file uploads.',
+    h1: 'PDF to PowerPoint — Convert PDF to Editable PPTX Slides in Browser',
+    body: 'Transform multi-page PDF documents into widescreen PowerPoint (.pptx) slideshows with exact visual fidelity or editable text boxes locally on your device.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:
