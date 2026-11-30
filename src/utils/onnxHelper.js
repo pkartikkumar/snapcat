@@ -38,24 +38,30 @@ async function getCachedModelBuffer(url) {
   return buffer;
 }
 
-export async function createLocalSession(modelPath) {
-  if (sessionCache.has(modelPath)) {
-    return sessionCache.get(modelPath);
+export async function createLocalSession(modelPath, preferWebGPU = true) {
+  const cacheKey = `${modelPath}_${preferWebGPU ? 'gpu' : 'wasm'}`;
+  if (sessionCache.has(cacheKey)) {
+    return sessionCache.get(cacheKey);
   }
 
   const sessionPromise = (async () => {
     const modelBuffer = await getCachedModelBuffer(modelPath);
+    const providers =
+      preferWebGPU && typeof navigator !== 'undefined' && 'gpu' in navigator
+        ? ['webgpu', 'wasm']
+        : ['wasm'];
+
     return ort.InferenceSession.create(modelBuffer, {
-      executionProviders: ['wasm'],
+      executionProviders: providers,
       graphOptimizationLevel: 'all',
     });
   })();
 
-  sessionCache.set(modelPath, sessionPromise);
+  sessionCache.set(cacheKey, sessionPromise);
   try {
     return await sessionPromise;
   } catch (err) {
-    sessionCache.delete(modelPath);
+    sessionCache.delete(cacheKey);
     throw err;
   }
 }
