@@ -24,6 +24,14 @@ const ROUTES = [
     body: 'Select multiple PDF documents, arrange them in your exact preferred page order, and merge them into a single clean PDF file locally on your device.',
   },
   {
+    slug: 'split-pdf',
+    title: 'Split PDF Online Free — Extract Pages from PDF Locally — SnapCat',
+    description:
+      'Extract specific pages, page ranges, or split every page of a PDF into separate PDF files 100% locally in your browser with zero uploads.',
+    h1: 'Split PDF — Extract Pages or Split PDF Files Locally in Your Browser',
+    body: 'Separate single pages, custom page ranges, or every page of a multi-page PDF into independent PDF files directly inside your browser without uploading sensitive documents.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

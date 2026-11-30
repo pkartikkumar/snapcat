@@ -30,7 +30,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-scissors',
     iconColor: '#f97316',
     seoTitle: 'Split PDF Online Free — Extract Pages from PDF Locally',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.COMPRESS_PDF,
