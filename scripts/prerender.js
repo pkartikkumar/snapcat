@@ -32,6 +32,14 @@ const ROUTES = [
     body: 'Separate single pages, custom page ranges, or every page of a multi-page PDF into independent PDF files directly inside your browser without uploading sensitive documents.',
   },
   {
+    slug: 'pdf-to-word',
+    title: 'Convert PDF to Word (DOCX) Online Free — Private & In-Browser — SnapCat',
+    description:
+      'Convert PDF files into editable Microsoft Word (.docx) documents 100% locally in your browser. Preserves headings, text, and scanned pages with zero uploads.',
+    h1: 'PDF to Word — Convert PDF to Editable DOCX Locally in Your Browser',
+    body: 'Transform PDF documents into editable Word (.docx) files with automatic heading detection or exact visual page layout directly inside your browser without uploading private files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

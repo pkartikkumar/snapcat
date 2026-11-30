@@ -51,7 +51,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-file-earmark-word-fill',
     iconColor: '#2563eb',
     seoTitle: 'Convert PDF to Word (DOCX) Online Free — Private & In-Browser',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.PDF_TO_PPT,
