@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import brandLogoDark from '../assets/image/brand_logo_dark.png';
 import brandLogoLight from '../assets/image/brand_logo_light.png';
+import { TABS } from '../constants/toolConfig';
 
 export default function Navbar({
   theme,
@@ -9,11 +10,11 @@ export default function Navbar({
   activeTab,
   onSelectTab,
   toolCards = [],
+  pdfmanTools = [],
 }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Close dropdown on click outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -24,16 +25,27 @@ export default function Navbar({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const activeTool = toolCards.find((t) => t.id === activeTab);
-  const otherTools = toolCards.filter((t) => t.id !== activeTab);
+  const isPdfManContext =
+    activeTab === TABS.PDFMAN ||
+    (activeTab !== null && activeTab !== TABS.PDF && pdfmanTools.some((t) => t.id === activeTab));
+
+  const currentSuiteList = isPdfManContext
+    ? pdfmanTools.filter((t) => t.ready)
+    : toolCards;
+
+  const activeTool =
+    toolCards.find((t) => t.id === activeTab) ||
+    pdfmanTools.find((t) => t.id === activeTab);
+
+  const otherTools = currentSuiteList.filter((t) => t.id !== activeTab);
 
   return (
     <nav className="navbar navbar-expand-lg border-bottom sticky-top bg-body shadow-sm">
       <div className="container">
-        {/* Brand */}
-        <div className="d-flex align-items-center gap-3">
+        {/* Brand + Suite Switcher */}
+        <div className="d-flex align-items-center gap-2 gap-md-3 flex-wrap">
           <a
-            className="navbar-brand d-flex align-items-center gap-2 fw-bold mb-0"
+            className="navbar-brand d-flex align-items-center gap-2 fw-bold mb-0 me-1"
             href="/"
             onClick={(e) => {
               e.preventDefault();
@@ -52,16 +64,60 @@ export default function Navbar({
             </span>
           </a>
 
-          {/* ACTIVE TAB & DROPDOWN (shown only when a tool is open) */}
-          {activeTab && (
-            <div className="d-flex align-items-center gap-1.5 ms-2 ps-3 border-start" ref={dropdownRef}>
-              {/* Active Tab Pill */}
-              <span className="badge rounded-pill btn-snapcat px-3 py-2 fw-semibold d-flex align-items-center gap-1.5 fs-7">
+          {/* Primary Suite Tabs: Image Tools vs PDFMan */}
+          <div className="d-flex align-items-center gap-1 bg-body-tertiary p-1 rounded-pill border">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onHomeClick) onHomeClick();
+              }}
+              className={`btn btn-sm rounded-pill px-3 py-1 fw-semibold border-0 ${
+                !isPdfManContext ? 'btn-snapcat text-white shadow-sm' : 'text-body'
+              }`}
+              style={{ fontSize: '0.8rem' }}
+            >
+              <i className="bi bi-images me-1"></i>Image Tools
+            </a>
+
+            <a
+              href={`/${TABS.PDFMAN}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectTab(TABS.PDFMAN);
+              }}
+              className={`btn btn-sm rounded-pill px-3 py-1 fw-semibold border-0 d-flex align-items-center gap-1 ${
+                isPdfManContext ? 'btn-danger text-white shadow-sm' : 'text-body'
+              }`}
+              style={{ fontSize: '0.8rem' }}
+            >
+              <i className="bi bi-file-earmark-pdf-fill"></i>
+              <span>PDFMan</span>
+              <span
+                className="badge rounded-pill ms-1"
+                style={{
+                  fontSize: '0.62rem',
+                  backgroundColor: isPdfManContext ? 'rgba(255,255,255,0.25)' : 'rgba(239, 68, 68, 0.14)',
+                  color: isPdfManContext ? '#ffffff' : '#ef4444',
+                }}
+              >
+                New
+              </span>
+            </a>
+          </div>
+
+          {/* Active Tool Indicator & Switcher Dropdown (shown when inside a specific tool) */}
+          {activeTab && activeTab !== TABS.PDFMAN && (
+            <div className="d-none d-lg-flex align-items-center gap-1.5 ps-2 border-start" ref={dropdownRef}>
+              <span
+                className={`badge rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-1.5 ${
+                  isPdfManContext ? 'bg-danger text-white' : 'btn-snapcat'
+                }`}
+              >
                 <i className={`bi ${activeTool?.icon || 'bi-wrench'}`}></i>
                 <span>{activeTool?.title.replace(' IMAGE', '')}</span>
               </span>
 
-              {/* Dropdown Toggle for other tools */}
               <div className="position-relative">
                 <button
                   type="button"
@@ -70,23 +126,25 @@ export default function Navbar({
                   title="Switch to another tool"
                   aria-expanded={dropdownOpen}
                 >
-                  <span className="small">More Tools</span>
+                  <span className="small">Switch</span>
                   <i className={`bi bi-chevron-${dropdownOpen ? 'up' : 'down'} small`}></i>
                 </button>
 
-                {/* Dropdown Menu */}
                 {dropdownOpen && (
                   <div
                     className="dropdown-menu show shadow-lg border rounded-3 py-2 position-absolute mt-2"
                     style={{
-                      minWidth: '220px',
+                      minWidth: '230px',
                       zIndex: 1050,
                       backgroundColor: 'var(--app-surface)',
                       borderColor: 'var(--app-border)',
                     }}
                   >
-                    <div className="px-3 py-1 text-secondary small fw-semibold text-uppercase" style={{ fontSize: '0.68rem' }}>
-                      Switch Tool
+                    <div
+                      className="px-3 py-1 text-secondary small fw-semibold text-uppercase"
+                      style={{ fontSize: '0.68rem' }}
+                    >
+                      {isPdfManContext ? 'PDFMan Tools' : 'Image Tools'}
                     </div>
                     {otherTools.map((tool) => (
                       <a
@@ -106,16 +164,20 @@ export default function Navbar({
                     ))}
                     <div className="dropdown-divider my-1"></div>
                     <a
-                      href="/"
+                      href={isPdfManContext ? `/${TABS.PDFMAN}` : '/'}
                       onClick={(e) => {
                         e.preventDefault();
-                        onHomeClick();
+                        if (isPdfManContext) {
+                          onSelectTab(TABS.PDFMAN);
+                        } else if (onHomeClick) {
+                          onHomeClick();
+                        }
                         setDropdownOpen(false);
                       }}
                       className="dropdown-item d-flex align-items-center gap-2 px-3 py-1.5 small text-secondary"
                     >
                       <i className="bi bi-grid-fill"></i>
-                      <span>All Tools Dashboard</span>
+                      <span>{isPdfManContext ? 'All PDFMan Tools' : 'All Image Tools'}</span>
                     </a>
                   </div>
                 )}
@@ -125,8 +187,8 @@ export default function Navbar({
         </div>
 
         {/* Right Actions */}
-        <div className="d-flex align-items-center gap-3">
-          <div className="d-none d-sm-flex align-items-center gap-2 badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+        <div className="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+          <div className="d-none d-xl-flex align-items-center gap-2 badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
             <i className="bi bi-shield-lock-fill"></i>
             <span className="fw-medium">100% In-Browser • 0 Bytes Uploaded</span>
           </div>

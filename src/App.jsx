@@ -2,11 +2,14 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { TABS } from './constants/toolConfig';
+import { PDFMAN_TOOLS } from './constants/pdfmanTools';
 
 const ConvertTool = React.lazy(() => import('./tools/ConvertTool'));
 const TransparentTool = React.lazy(() => import('./tools/TransparentTool'));
 const PdfTool = React.lazy(() => import('./tools/PdfTool'));
 const CompressPdfTool = React.lazy(() => import('./tools/CompressPdfTool'));
+const MergePdfTool = React.lazy(() => import('./tools/MergePdfTool'));
+const PdfManHub = React.lazy(() => import('./tools/PdfManHub'));
 const EditorTool = React.lazy(() => import('./tools/EditorTool'));
 const CompressTool = React.lazy(() => import('./tools/CompressTool'));
 const ResizeTool = React.lazy(() => import('./tools/ResizeTool'));
@@ -26,13 +29,13 @@ const TOOL_CARDS = [
     seoTitle: 'Free Image Compressor down to 5 KB & 20 KB',
   },
   {
-    id: TABS.COMPRESS_PDF,
-    title: 'Compress PDF',
-    desc: 'Reduce PDF file size to 100 KB – 500 KB for government & exam portals with zero uploads.',
-    icon: 'bi-file-earmark-arrow-down-fill',
-    badge: 'New',
-    iconColor: '#dc2626',
-    seoTitle: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload)',
+    id: TABS.PDFMAN,
+    title: 'PDFMan Tools',
+    desc: 'Merge, split, compress, and convert PDF to Word, Excel, PPT, Text & Images in-browser.',
+    icon: 'bi-file-earmark-pdf-fill',
+    badge: 'PDF Suite',
+    iconColor: '#ef4444',
+    seoTitle: 'PDFMan — Free Online PDF Tools (Merge, Split, Compress, Convert)',
   },
   {
     id: TABS.UPSCALE,
@@ -112,6 +115,11 @@ const TOOL_CARDS = [
   },
 ];
 
+const ALL_ROUTE_META = [
+  ...TOOL_CARDS,
+  ...PDFMAN_TOOLS.filter((pt) => !TOOL_CARDS.some((tc) => tc.id === pt.id)),
+];
+
 const validTabValues = Object.values(TABS);
 
 const getTabFromLocation = () => {
@@ -174,7 +182,7 @@ export default function App() {
     }
 
     if (activeTab) {
-      const meta = TOOL_CARDS.find((t) => t.id === activeTab);
+      const meta = ALL_ROUTE_META.find((t) => t.id === activeTab);
       const currentUrl = `https://www.snapcat.in/${activeTab}`;
       canonicalTag.setAttribute('href', currentUrl);
 
@@ -189,9 +197,9 @@ export default function App() {
       }
     } else {
       const homeUrl = 'https://www.snapcat.in/';
-      const homeTitle = 'SnapCat — Fast, Free & 100% Private In-Browser Image Suite';
+      const homeTitle = 'SnapCat — Fast, Free & 100% Private In-Browser Image & PDF Suite';
       const homeDesc =
-        'Convert, compress down to 5 KB, compress PDFs, upscale 4x, erase objects, remove backgrounds, crop, and merge images to PDF 100% locally in your browser.';
+        'Convert, compress down to 5 KB, merge & compress PDFs, upscale 4x, erase objects, remove backgrounds, and crop 100% locally in your browser.';
       canonicalTag.setAttribute('href', homeUrl);
       document.title = homeTitle;
       if (descTag) descTag.setAttribute('content', homeDesc);
@@ -223,7 +231,13 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const activeToolMeta = TOOL_CARDS.find((t) => t.id === activeTab);
+  const isPdfManTool =
+    activeTab !== null &&
+    activeTab !== TABS.PDF &&
+    PDFMAN_TOOLS.some((t) => t.id === activeTab);
+
+  const activeToolMeta = ALL_ROUTE_META.find((t) => t.id === activeTab);
+  const switcherList = isPdfManTool ? PDFMAN_TOOLS.filter((t) => t.ready) : TOOL_CARDS;
 
   return (
     <div className="d-flex flex-column min-vh-100">
@@ -234,6 +248,7 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={(tabId) => navigateToTab(tabId)}
         toolCards={TOOL_CARDS}
+        pdfmanTools={PDFMAN_TOOLS}
       />
 
       <main className="container my-4 my-md-5 flex-grow-1" style={{ maxWidth: '1050px' }}>
@@ -340,19 +355,23 @@ export default function App() {
               </div>
             </section>
           </>
+        ) : activeTab === TABS.PDFMAN ? (
+          <Suspense fallback={<div className="text-center py-5 text-secondary">Loading PDFMan...</div>}>
+            <PdfManHub onSelectTool={(toolId) => navigateToTab(toolId)} />
+          </Suspense>
         ) : (
           <div>
             <div className="d-flex align-items-center justify-content-between mb-4">
               <a
-                href="/"
+                href={isPdfManTool ? `/${TABS.PDFMAN}` : '/'}
                 onClick={(e) => {
                   e.preventDefault();
-                  navigateToTab(null);
+                  navigateToTab(isPdfManTool ? TABS.PDFMAN : null);
                 }}
                 className="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-1.5"
               >
                 <i className="bi bi-arrow-left"></i>
-                <span>All Tools</span>
+                <span>{isPdfManTool ? 'All PDFMan Tools' : 'All Image Tools'}</span>
               </a>
 
               <div className="position-relative" ref={switchDropdownRef}>
@@ -376,7 +395,7 @@ export default function App() {
                       borderColor: 'var(--app-border)',
                     }}
                   >
-                    {TOOL_CARDS.map((tool) => (
+                    {switcherList.map((tool) => (
                       <li key={tool.id}>
                         <a
                           href={`/${tool.id}`}
@@ -412,6 +431,7 @@ export default function App() {
               <Suspense fallback={<div className="text-center py-5 text-secondary">Loading tool...</div>}>
                 {activeTab === TABS.COMPRESS && <CompressTool />}
                 {activeTab === TABS.COMPRESS_PDF && <CompressPdfTool />}
+                {activeTab === TABS.MERGE_PDF && <MergePdfTool />}
                 {activeTab === TABS.UPSCALE && <UpscaleTool />}
                 {activeTab === TABS.MAGIC_ERASER && <MagicEraserTool />}
                 {activeTab === TABS.RESIZE && <ResizeTool />}
@@ -435,19 +455,21 @@ export default function App() {
                   </p>
                   <div className="d-flex flex-wrap gap-2 pt-2 border-top">
                     <span className="text-secondary small fw-semibold me-1">More Free Tools:</span>
-                    {TOOL_CARDS.filter((t) => t.id !== activeTab).map((tool) => (
-                      <a
-                        key={tool.id}
-                        href={`/${tool.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateToTab(tool.id);
-                        }}
-                        className="badge rounded-pill text-decoration-none bg-body-secondary text-body px-3 py-2 fw-normal"
-                      >
-                        {tool.title}
-                      </a>
-                    ))}
+                    {switcherList
+                      .filter((t) => t.id !== activeTab)
+                      .map((tool) => (
+                        <a
+                          key={tool.id}
+                          href={`/${tool.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateToTab(tool.id);
+                          }}
+                          className="badge rounded-pill text-decoration-none bg-body-secondary text-body px-3 py-2 fw-normal"
+                        >
+                          {tool.title}
+                        </a>
+                      ))}
                   </div>
                 </div>
               </section>

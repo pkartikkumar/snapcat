@@ -1,7 +1,7 @@
 export const TABS = {
   RESIZE: 'resize',
   COMPRESS: 'compress',
-  COMPRESS_PDF: 'compress-pdf',
+  // COMPRESS_PDF: 'compress-pdf',
   CONVERT: 'convert',
   TRANSPARENT: 'transparent',
   PDF: 'pdf',
@@ -11,6 +11,24 @@ export const TABS = {
   AI_GENERATE: 'ai-generate',
   UPSCALE: 'upscale',
   MAGIC_ERASER: 'magic-eraser',
+
+
+  // PDFMan Hub & Tools
+  PDFMAN: 'pdfman',
+  COMPRESS_PDF: 'compress-pdf',
+  MERGE_PDF: 'merge-pdf',
+  SPLIT_PDF: 'split-pdf',
+  ORGANIZE_PDF: 'organize-pdf',
+  PDF_TO_IMAGE: 'pdf-to-image',
+  PDF_TO_WORD: 'pdf-to-word',
+  PDF_TO_EXCEL: 'pdf-to-excel',
+  PDF_TO_PPT: 'pdf-to-ppt',
+  PDF_TO_TEXT: 'pdf-to-text',
+  WORD_TO_PDF: 'word-to-pdf',
+  EXCEL_TO_PDF: 'excel-to-pdf',
+  PPT_TO_PDF: 'ppt-to-pdf',
+  WATERMARK_PDF: 'watermark-pdf',
+  PROTECT_PDF: 'protect-pdf',
 };
 
 export const ACCEPTED_IMAGE_TYPES = [

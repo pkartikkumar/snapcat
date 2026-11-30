@@ -8,6 +8,30 @@ const templatePath = path.join(distDir, 'index.html');
 
 const ROUTES = [
   {
+    slug: 'pdfman',
+    title: 'PDFMan — Free Online PDF Tools (Merge, Compress, Convert) — SnapCat',
+    description:
+      'Every tool you need to work with PDFs in one place. Merge PDFs, compress PDFs to 100 KB, and convert images to PDF 100% locally in your browser with zero file uploads.',
+    h1: 'PDFMan — Free & 100% Private In-Browser PDF Tools Suite',
+    body: 'Merge multiple PDFs, reduce PDF file sizes down to strict KB limits, and convert documents locally inside your web browser without uploading sensitive files to any server.',
+  },
+  {
+    slug: 'merge-pdf',
+    title: 'Merge PDF Files Online Free — Combine PDFs in Browser (No Upload) — SnapCat',
+    description:
+      'Combine and reorder multiple PDF files into one single PDF document 100% locally in your browser. Fast, free, and zero file uploads.',
+    h1: 'Merge PDF — Combine Multiple PDF Files Locally in Your Browser',
+    body: 'Select multiple PDF documents, arrange them in your exact preferred page order, and merge them into a single clean PDF file locally on your device.',
+  },
+  {
+    slug: 'compress-pdf',
+    title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
+    description:
+      'Compress multi-page PDF documents down to 100 KB – 500 KB locally in your browser for government and exam portals. Zero file uploads.',
+    h1: 'Compress PDF — Reduce PDF File Size Locally in Your Browser',
+    body: 'Shrink large PDF documents, scanned certificates, and application forms down to strict KB limits directly on your device with zero server uploads.',
+  },
+  {
     slug: 'compress',
     title: 'Free Image Compressor down to 5 KB & 20 KB — SnapCat',
     description:
@@ -15,14 +39,6 @@ const ROUTES = [
     h1: 'Compress IMAGE — Reduce Photo Size Down to 5 KB & 20 KB',
     body: 'Reduce JPG, PNG, SVG, and WebP file sizes locally inside your browser without uploading sensitive ID cards or photos to any server. Ideal for SSC, UPSC, passport, and visa portals.',
   },
-  {
-  slug: 'compress-pdf',
-  title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
-  description:
-    'Compress multi-page PDF documents down to 100 KB – 500 KB locally in your browser for government and exam portals. Zero file uploads.',
-  h1: 'Compress PDF — Reduce PDF File Size Locally in Your Browser',
-  body: 'Shrink large PDF documents, scanned certificates, and application forms down to strict KB limits directly on your device with zero server uploads.',
-},
   {
     slug: 'resize',
     title: 'Bulk Image Resizer with Exact Dimensions — SnapCat',
