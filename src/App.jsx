@@ -20,6 +20,7 @@ const PptToPdfTool = React.lazy(() => import('./tools/PptToPdfTool'));
 const ExcelToPdfTool = React.lazy(() => import('./tools/ExcelToPdfTool'));
 const OrganizePdfTool = React.lazy(() => import('./tools/OrganizePdfTool'));
 const WatermarkPdfTool = React.lazy(() => import('./tools/WatermarkPdfTool'));
+const ProtectPdfTool = React.lazy(() => import('./tools/ProtectPdfTool'));
 const PdfManHub = React.lazy(() => import('./tools/PdfManHub'));
 const EditorTool = React.lazy(() => import('./tools/EditorTool'));
 const CompressTool = React.lazy(() => import('./tools/CompressTool'));
@@ -454,6 +455,7 @@ export default function App() {
                 {activeTab === TABS.EXCEL_TO_PDF && <ExcelToPdfTool />}
                 {activeTab === TABS.ORGANIZE_PDF && <OrganizePdfTool />}
                 {activeTab === TABS.WATERMARK_PDF && <WatermarkPdfTool />}
+                {activeTab === TABS.PROTECT_PDF && <ProtectPdfTool />}
                 {activeTab === TABS.UPSCALE && <UpscaleTool />}
                 {activeTab === TABS.MAGIC_ERASER && <MagicEraserTool />}
                 {activeTab === TABS.RESIZE && <ResizeTool />}

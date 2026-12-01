@@ -112,6 +112,14 @@ const ROUTES = [
     body: 'Protect your PDF files by stamping diagonal, centered, or tiled text watermarks and automatic page numbers directly inside your browser without uploading sensitive files.',
   },
   {
+    slug: 'protect-pdf',
+    title: 'Password Protect PDF Online Free — Client-Side Encryption — SnapCat',
+    description:
+      'Encrypt PDF files with a strong open password and restrict printing, copying, or editing 100% locally in your browser with zero server uploads.',
+    h1: 'Protect PDF — Encrypt & Password Protect PDFs Locally in Browser',
+    body: 'Lock confidential PDF documents with password encryption and granular print, copy, and edit restrictions directly inside your browser without uploading files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

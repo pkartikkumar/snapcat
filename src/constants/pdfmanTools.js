@@ -162,6 +162,6 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-shield-lock-fill',
     iconColor: '#2563eb',
     seoTitle: 'Password Protect PDF Online Free — Client-Side Encryption',
-    ready: false,
+    ready: true,
   },
 ];

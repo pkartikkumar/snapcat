@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "@imgly/background-removal": "^1.7.0",
     "@tensorflow/tfjs": "^4.11.0",
     "@upscalerjs/esrgan-slim": "^1.0.0",
