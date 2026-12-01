@@ -104,6 +104,14 @@ const ROUTES = [
     body: 'Visually rearrange PDF page order, rotate crooked scanned pages, duplicate pages, or remove unwanted pages directly inside your browser without uploading files.',
   },
   {
+    slug: 'watermark-pdf',
+    title: 'Add Watermark & Page Numbers to PDF Online Free — SnapCat',
+    description:
+      'Stamp custom text watermarks and automatic page numbers onto PDF documents 100% locally in your browser with custom opacity, size, and color. Zero uploads.',
+    h1: 'Watermark PDF — Stamp Custom Text & Page Numbers on PDF in Browser',
+    body: 'Protect your PDF files by stamping diagonal, centered, or tiled text watermarks and automatic page numbers directly inside your browser without uploading sensitive files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

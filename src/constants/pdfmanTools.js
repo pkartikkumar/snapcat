@@ -152,7 +152,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-droplet-half',
     iconColor: '#0891b2',
     seoTitle: 'Add Watermark & Page Numbers to PDF Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.PROTECT_PDF,
