@@ -80,6 +80,14 @@ const ROUTES = [
     body: 'Transform Word (.docx) files into crisp, formatted A4 or Letter PDF documents while preserving headings, tables, lists, and embedded images locally on your device.',
   },
   {
+    slug: 'ppt-to-pdf',
+    title: 'Convert PowerPoint (PPTX) to PDF Online Free — SnapCat',
+    description:
+      'Convert Microsoft PowerPoint (.pptx) presentations into clean, shareable PDF documents 100% locally in your browser with zero file uploads.',
+    h1: 'PowerPoint to PDF — Convert PPTX Slideshows to PDF in Browser',
+    body: 'Transform PowerPoint (.pptx) presentations into portable PDF documents while preserving slide text, tables, and embedded images locally on your device.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

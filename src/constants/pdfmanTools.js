@@ -91,7 +91,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-easel2-fill',
     iconColor: '#c2410c',
     seoTitle: 'Convert PowerPoint (PPTX) to PDF Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.EXCEL_TO_PDF,
