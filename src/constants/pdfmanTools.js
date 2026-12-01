@@ -142,7 +142,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-grid-1x2-fill',
     iconColor: '#9333ea',
     seoTitle: 'Organize, Reorder & Rotate PDF Pages Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.WATERMARK_PDF,

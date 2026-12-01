@@ -96,6 +96,14 @@ const ROUTES = [
     body: 'Transform Excel (.xlsx, .xls) and CSV spreadsheets into formatted Landscape or Portrait PDF documents with multi-sheet support directly inside your browser.',
   },
   {
+    slug: 'organize-pdf',
+    title: 'Organize, Reorder & Rotate PDF Pages Online Free — SnapCat',
+    description:
+      'Drag and drop to reorder PDF pages, rotate pages 90 or 180 degrees, duplicate, or delete unwanted pages 100% locally in your browser with zero uploads.',
+    h1: 'Organize & Rotate PDF — Reorder, Rotate & Delete PDF Pages in Browser',
+    body: 'Visually rearrange PDF page order, rotate crooked scanned pages, duplicate pages, or remove unwanted pages directly inside your browser without uploading files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:
