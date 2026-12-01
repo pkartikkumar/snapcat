@@ -71,7 +71,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-file-earmark-excel-fill',
     iconColor: '#15803d',
     seoTitle: 'Convert PDF to Excel (XLSX) Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.WORD_TO_PDF,

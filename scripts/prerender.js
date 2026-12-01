@@ -48,6 +48,14 @@ const ROUTES = [
     body: 'Transform multi-page PDF documents into widescreen PowerPoint (.pptx) slideshows with exact visual fidelity or editable text boxes locally on your device.',
   },
   {
+    slug: 'pdf-to-excel',
+    title: 'Convert PDF to Excel (XLSX) Online Free — Extract PDF Tables — SnapCat',
+    description:
+      'Extract PDF tables, bank statements, and invoices into editable Microsoft Excel (.xlsx) spreadsheets 100% locally in your browser with zero uploads.',
+    h1: 'PDF to Excel — Extract PDF Tables into Editable XLSX Spreadsheets',
+    body: 'Convert PDF tables, invoices, and financial statements into structured Excel (.xlsx) spreadsheets with automatic column alignment directly inside your browser.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:
