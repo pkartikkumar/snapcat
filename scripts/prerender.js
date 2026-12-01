@@ -88,6 +88,14 @@ const ROUTES = [
     body: 'Transform PowerPoint (.pptx) presentations into portable PDF documents while preserving slide text, tables, and embedded images locally on your device.',
   },
   {
+    slug: 'excel-to-pdf',
+    title: 'Convert Excel (XLSX) to PDF Online Free — No Upload — SnapCat',
+    description:
+      'Convert Microsoft Excel (.xlsx, .xls) and CSV spreadsheets into clean, printable A4 or Letter PDF documents 100% locally in your browser with zero uploads.',
+    h1: 'Excel to PDF — Convert XLSX & CSV Spreadsheets to PDF in Browser',
+    body: 'Transform Excel (.xlsx, .xls) and CSV spreadsheets into formatted Landscape or Portrait PDF documents with multi-sheet support directly inside your browser.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

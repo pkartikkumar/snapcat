@@ -101,7 +101,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-table',
     iconColor: '#166534',
     seoTitle: 'Convert Excel (XLSX) to PDF Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.PDF_TO_IMAGE,
