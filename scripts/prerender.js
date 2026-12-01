@@ -72,6 +72,14 @@ const ROUTES = [
     body: 'Render single or multi-page PDF documents into crisp JPG or PNG images at up to 216 DPI directly inside your browser without uploading private files.',
   },
   {
+    slug: 'word-to-pdf',
+    title: 'Convert Word (DOCX) to PDF Online Free — No Upload — SnapCat',
+    description:
+      'Convert Microsoft Word (.docx) documents into clean, printable A4 or US Letter PDF files 100% locally in your browser with zero file uploads.',
+    h1: 'Word to PDF — Convert DOCX Documents to PDF Locally in Browser',
+    body: 'Transform Word (.docx) files into crisp, formatted A4 or Letter PDF documents while preserving headings, tables, lists, and embedded images locally on your device.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:
