@@ -111,7 +111,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-file-earmark-image-fill',
     iconColor: '#eab308',
     seoTitle: 'Convert PDF to JPG & PNG Images Online Free',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.PDF,

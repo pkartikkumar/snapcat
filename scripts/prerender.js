@@ -64,6 +64,14 @@ const ROUTES = [
     body: 'Extract clean, readable text from multi-page PDF files directly inside your browser. Copy extracted text in one click or download a UTF-8 .txt file with zero server uploads.',
   },
   {
+    slug: 'pdf-to-image',
+    title: 'Convert PDF to JPG & PNG Images Online Free — SnapCat',
+    description:
+      'Convert PDF pages into high-resolution JPG or lossless PNG images 100% locally in your browser. Choose 72, 144, or 216 DPI with zero server uploads.',
+    h1: 'PDF to JPG / PNG — Convert PDF Pages to High-Res Images in Browser',
+    body: 'Render single or multi-page PDF documents into crisp JPG or PNG images at up to 216 DPI directly inside your browser without uploading private files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:
