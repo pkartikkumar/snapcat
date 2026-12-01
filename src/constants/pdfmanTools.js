@@ -132,7 +132,7 @@ export const PDFMAN_TOOLS = [
     icon: 'bi-file-earmark-text-fill',
     iconColor: '#64748b',
     seoTitle: 'Extract Text from PDF Online Free (PDF to TXT)',
-    ready: false,
+    ready: true,
   },
   {
     id: TABS.ORGANIZE_PDF,

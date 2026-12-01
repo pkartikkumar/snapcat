@@ -56,6 +56,14 @@ const ROUTES = [
     body: 'Convert PDF tables, invoices, and financial statements into structured Excel (.xlsx) spreadsheets with automatic column alignment directly inside your browser.',
   },
   {
+    slug: 'pdf-to-text',
+    title: 'Extract Text from PDF Online Free (PDF to TXT) — SnapCat',
+    description:
+      'Convert PDF documents into clean, selectable plain text (.txt) 100% locally in your browser. Copy text or download .txt files with zero uploads.',
+    h1: 'PDF to Text — Extract Plain Text (.TXT) from PDF Locally in Browser',
+    body: 'Extract clean, readable text from multi-page PDF files directly inside your browser. Copy extracted text in one click or download a UTF-8 .txt file with zero server uploads.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

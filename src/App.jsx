@@ -13,6 +13,7 @@ const SplitPdfTool = React.lazy(() => import('./tools/SplitPdfTool'));
 const PdfToWordTool = React.lazy(() => import('./tools/PdfToWordTool'));
 const PdfToPptTool = React.lazy(() => import('./tools/PdfToPptTool'));
 const PdfToExcelTool = React.lazy(() => import('./tools/PdfToExcelTool'));
+const PdfToTextTool = React.lazy(() => import('./tools/PdfToTextTool'));
 const PdfManHub = React.lazy(() => import('./tools/PdfManHub'));
 const EditorTool = React.lazy(() => import('./tools/EditorTool'));
 const CompressTool = React.lazy(() => import('./tools/CompressTool'));
@@ -440,6 +441,7 @@ export default function App() {
                 {activeTab === TABS.PDF_TO_WORD && <PdfToWordTool />}
                 {activeTab === TABS.PDF_TO_PPT && <PdfToPptTool />}
                 {activeTab === TABS.PDF_TO_EXCEL && <PdfToExcelTool />}
+                {activeTab === TABS.PDF_TO_TEXT && <PdfToTextTool />}
                 {activeTab === TABS.UPSCALE && <UpscaleTool />}
                 {activeTab === TABS.MAGIC_ERASER && <MagicEraserTool />}
                 {activeTab === TABS.RESIZE && <ResizeTool />}
