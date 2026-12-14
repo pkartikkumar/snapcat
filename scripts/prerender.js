@@ -247,6 +247,14 @@ const ROUTES = [
   h1: 'Image Color Picker & Palette Extractor — Get HEX, RGB & HSL Codes',
   body: 'Sample any pixel color from JPG, PNG, or WebP images and automatically extract dominant color palettes as HEX, RGB, HSL, CSS variables, or downloadable PNG swatch cards.',
 },
+{
+  slug: 'collage-maker',
+  title: 'Free Online Photo Collage & Grid Maker — No Watermark — SnapCat',
+  description:
+    'Combine 2 to 9 photos into side-by-side Before & After splits, 2x2 grids, or 3x3 Instagram layouts with custom spacing and rounded corners locally in your browser.',
+  h1: 'Photo Collage & Grid Maker — Combine Photos Online Free',
+  body: 'Create high-resolution photo collages, Before & After side-by-side comparisons, and 2x2 or 3x3 grids directly in your browser with customizable borders, rounded corners, and zero watermarks.',
+},
 ];
 
 function escapeHtml(str) {

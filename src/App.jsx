@@ -34,6 +34,7 @@ const BlurImageTool = React.lazy(() => import('./tools/BlurImageTool'));
 const ImageToTextTool = React.lazy(() => import('./tools/ImageToTextTool'));
 const RemoveExifTool = React.lazy(() => import('./tools/RemoveExifTool'));
 const ColorPickerTool = React.lazy(() => import('./tools/ColorPickerTool'));
+const CollageMakerTool = React.lazy(() => import('./tools/CollageMakerTool'));
 
 const TOOL_CARDS = [
   {
@@ -169,6 +170,14 @@ const TOOL_CARDS = [
     icon: 'bi-eyedropper',
     badge: 'New',
     seoTitle: 'Image Color Picker & Palette Extractor Online Free — HEX, RGB & HSL',
+  },
+  {
+    id: TABS.COLLAGE_MAKER,
+    title: 'Photo Collage Maker',
+    desc: 'Combine 2 to 9 photos into Before & After splits, 2×2 grids, or 3×3 layouts locally.',
+    icon: 'bi-grid-1x2-fill',
+    badge: 'New',
+    seoTitle: 'Free Online Photo Collage & Grid Maker — No Watermark, No Upload',
   },
 ];
 
@@ -515,6 +524,7 @@ export default function App() {
                 {activeTab === TABS.IMAGE_TO_TEXT && <ImageToTextTool />}
                 {activeTab === TABS.REMOVE_EXIF && <RemoveExifTool />}
                 {activeTab === TABS.COLOR_PICKER && <ColorPickerTool />}
+                {activeTab === TABS.COLLAGE_MAKER && <CollageMakerTool />}
               </Suspense>
             </div>
 

@@ -16,6 +16,7 @@ export const TABS = {
   BLUR_IMAGE: 'blur-image',
   REMOVE_EXIF: 'remove-exif',
   COLOR_PICKER: 'color-picker',
+  COLLAGE_MAKER: 'collage-maker',
 
 
 
