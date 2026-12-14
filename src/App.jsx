@@ -42,6 +42,7 @@ const MarketplaceFixerTool = React.lazy(() => import('./tools/MarketplaceFixerTo
 const ProductColorVariantsTool = React.lazy(() => import('./tools/ProductColorVariantsTool'));
 const StencilMakerTool = React.lazy(() => import('./tools/StencilMakerTool'));
 const ImageToSvgTool = React.lazy(() => import('./tools/ImageToSvgTool'));
+const MockupPlacerTool = React.lazy(() => import('./tools/MockupPlacerTool'));
 
 const TOOL_CARDS = [
   {
@@ -241,6 +242,14 @@ const TOOL_CARDS = [
     icon: 'bi-bezier2',
     badge: 'New',
     seoTitle: 'PNG & JPG to SVG Vector Tracer Online Free — Convert Stencils & Logos to Scalable Vector',
+  },
+  {
+    id: TABS.MOCKUP_PLACER,
+    title: 'Artwork & Logo Mockup Studio',
+    desc: 'Place transparent logos onto t-shirts, mugs & boxes with 4-corner perspective warp and fabric shadow blending.',
+    icon: 'bi-layers-half',
+    badge: 'New',
+    seoTitle: 'Free T-Shirt, Mug & Product Mockup Generator Online — Perspective Warp & Fabric Blending',
   },    
 ];
 
@@ -595,6 +604,7 @@ export default function App() {
                 {activeTab === TABS.PRODUCT_VARIANTS && <ProductColorVariantsTool />}
                 {activeTab === TABS.STENCIL_MAKER && <StencilMakerTool />}
                 {activeTab === TABS.IMAGE_TO_SVG && <ImageToSvgTool />}
+                {activeTab === TABS.MOCKUP_PLACER && <MockupPlacerTool />}
               </Suspense>
             </div>
 

@@ -311,6 +311,14 @@ const ROUTES = [
   h1: 'Bitmap to SVG Vector Tracer — Convert Stencils & Line Art to Scalable SVG',
   body: 'Trace raster PNG, JPG, and WebP logos, stencils, and line art into infinitely scalable SVG vector paths and React JSX components directly in your browser with adjustable threshold, node simplification, and Bezier smoothing.',
 },
+{
+  slug: 'mockup-placer',
+  title: 'Free T-Shirt, Mug & Product Mockup Generator Online — Perspective Warp & Fabric Blending — SnapCat',
+  description:
+    'Overlay transparent logos and artwork onto t-shirts, hoodies, mugs, tote bags, and packaging boxes locally in your browser with 4-corner perspective warp, fabric crease displacement, and batch ZIP export.',
+  h1: 'Artwork & Logo Mockup Placement Studio — Perspective Warp & Fabric Blending',
+  body: 'Place transparent PNG or SVG logos and artwork onto t-shirts, mugs, tote bags, and packaging boxes directly in your browser using 4-corner perspective mesh warping, cloth crease displacement, and realistic fabric shadow blending.',
+},
 ];
 
 function escapeHtml(str) {

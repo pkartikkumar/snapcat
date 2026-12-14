@@ -24,6 +24,7 @@ export const TABS = {
   PRODUCT_VARIANTS: 'product-variants',
   STENCIL_MAKER: 'stencil-maker',
   IMAGE_TO_SVG: 'image-to-svg',
+  MOCKUP_PLACER: 'mockup-placer',
 
 
 
