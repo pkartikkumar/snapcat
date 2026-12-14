@@ -22,6 +22,7 @@ export const TABS = {
   STICKER_MAKER: 'sticker-maker',
   MARKETPLACE_FIXER: 'marketplace-fixer',
   PRODUCT_VARIANTS: 'product-variants',
+  STENCIL_MAKER: 'stencil-maker',
 
 
 

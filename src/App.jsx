@@ -40,6 +40,7 @@ const ImageToBase64Tool = React.lazy(() => import('./tools/ImageToBase64Tool'));
 const StickerPackBuilderTool = React.lazy(() => import('./tools/StickerPackBuilderTool'));
 const MarketplaceFixerTool = React.lazy(() => import('./tools/MarketplaceFixerTool'));
 const ProductColorVariantsTool = React.lazy(() => import('./tools/ProductColorVariantsTool'));
+const StencilMakerTool = React.lazy(() => import('./tools/StencilMakerTool'));
 
 const TOOL_CARDS = [
   {
@@ -223,6 +224,14 @@ const TOOL_CARDS = [
     icon: 'bi-palette2',
     badge: 'New',
     seoTitle: 'Batch Product Color Variant Generator Online Free — Recolor T-Shirts, Mugs & Mockups',
+  },
+  {
+    id: TABS.STENCIL_MAKER,
+    title: 'Thermal Stencil Line Extractor',
+    desc: 'Convert any photo into crisp line-thinned outlines for tattoo stencils, woodburning, or coloring sheets.',
+    icon: 'bi-vector-pen',
+    badge: 'New',
+    seoTitle: 'Photo to Stencil & Line Art Converter Online Free — Tattoo Transfer & Coloring Pages',
   },    
 ];
 
@@ -575,6 +584,7 @@ export default function App() {
                 {activeTab === TABS.STICKER_MAKER && <StickerPackBuilderTool />}
                 {activeTab === TABS.MARKETPLACE_FIXER && <MarketplaceFixerTool />}
                 {activeTab === TABS.PRODUCT_VARIANTS && <ProductColorVariantsTool />}
+                {activeTab === TABS.STENCIL_MAKER && <StencilMakerTool />}
               </Suspense>
             </div>
 

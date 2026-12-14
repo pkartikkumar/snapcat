@@ -295,6 +295,14 @@ const ROUTES = [
   h1: 'Batch Product Color-Variant Generator — Recolor Mockups & Apparel',
   body: 'Upload a single product photo, mask the apparel or merchandise area once with Magic Wand or Brush, and batch-export 10+ realistic color variants in a ZIP using luminosity-preserving HSL blending.',
 },
+{
+  slug: 'stencil-maker',
+  title: 'Photo to Stencil & Line Art Converter — Tattoo Transfer & Coloring Sheet Maker — SnapCat',
+  description:
+    'Convert any photo into crisp, printable outline stencils using local Canny edge detection and line-thinning. Built for tattoo thermal transfer paper, woodburning, and kids coloring pages.',
+  h1: 'Thermal Stencil Line Extractor — Photo to Tattoo Stencil & Coloring Page',
+  body: 'Convert any reference photo into clean, printable black-and-white outline stencils directly in your browser using Canny edge detection and non-maximum suppression line-thinning, with horizontal mirror flip and A4 PDF export.',
+},
 ];
 
 function escapeHtml(str) {
