@@ -36,6 +36,7 @@ const RemoveExifTool = React.lazy(() => import('./tools/RemoveExifTool'));
 const ColorPickerTool = React.lazy(() => import('./tools/ColorPickerTool'));
 const CollageMakerTool = React.lazy(() => import('./tools/CollageMakerTool'));
 const QrCodeTool = React.lazy(() => import('./tools/QrCodeTool'));
+const ImageToBase64Tool = React.lazy(() => import('./tools/ImageToBase64Tool'));
 
 const TOOL_CARDS = [
   {
@@ -188,6 +189,14 @@ const TOOL_CARDS = [
     badge: 'New',
     seoTitle: 'Free QR Code Generator & Scanner Online — UPI, Wi-Fi, URL & Logo (PNG/SVG)',
   },
+  {
+  id: TABS.IMAGE_TO_BASE64,
+  title: 'Image to Base64 & Decoder',
+  desc: 'Convert images to Base64 / Data URI strings (HTML & CSS) or decode Base64 back to images.',
+  icon: 'bi-code-square',
+  badge: 'New',
+  seoTitle: 'Image to Base64 & Data URI Converter / Decoder Online Free',
+},
 ];
 
 const ALL_ROUTE_META = [
@@ -535,6 +544,7 @@ export default function App() {
                 {activeTab === TABS.COLOR_PICKER && <ColorPickerTool />}
                 {activeTab === TABS.COLLAGE_MAKER && <CollageMakerTool />}
                 {activeTab === TABS.QR_CODE && <QrCodeTool />}
+                {activeTab === TABS.IMAGE_TO_BASE64 && <ImageToBase64Tool />}
               </Suspense>
             </div>
 

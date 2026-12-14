@@ -263,6 +263,14 @@ const ROUTES = [
   h1: 'QR Code Generator & Image Scanner — Free PNG & SVG QR Maker',
   body: 'Generate high-resolution PNG and vector SVG QR codes for links, UPI payments, Wi-Fi logins, and text with custom colors and center logos, or scan QR codes from screenshots locally.',
 },
+{
+  slug: 'image-to-base64',
+  title: 'Image to Base64 & Data URI Converter / Decoder Online Free — SnapCat',
+  description:
+    'Convert PNG, JPG, WebP, and SVG images to Base64 strings, Data URIs, HTML img tags, and CSS snippets—or decode Base64 back into downloadable images locally in your browser.',
+  h1: 'Image to Base64 & Data URI Encoder / Decoder — Local Browser Tool',
+  body: 'Encode any image into a Base64 string or Data URI for HTML, CSS, and JSON APIs, or decode raw Base64 strings back into PNG, JPG, WebP, or SVG files locally.',
+},
 ];
 
 function escapeHtml(str) {

@@ -18,6 +18,7 @@ export const TABS = {
   COLOR_PICKER: 'color-picker',
   COLLAGE_MAKER: 'collage-maker',
   QR_CODE: 'qr-code',
+  IMAGE_TO_BASE64: 'image-to-base64',
 
 
 
