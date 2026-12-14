@@ -231,6 +231,14 @@ const ROUTES = [
     h1: 'Image to Text (OCR) — Extract Text from Images & Screenshots Locally',
     body: 'Convert JPG, PNG, and WebP screenshots or scanned notes into selectable text, TXT, or editable Word (.DOCX) files across 100+ languages right inside your browser with zero file uploads.',
   },
+  {
+  slug: 'remove-exif',
+  title: 'Remove EXIF & GPS Metadata from Photos Online Free — SnapCat',
+  description:
+    'View hidden GPS location, camera model, serial number, and timestamps in photos—and strip all EXIF metadata locally in your browser with zero uploads.',
+  h1: 'Remove EXIF & GPS Metadata — Photo Metadata Viewer & Privacy Cleaner',
+  body: 'Inspect embedded camera EXIF tags and GPS coordinates in JPG, PNG, and WebP photos and export a clean, metadata-free copy directly inside your browser.',
+},
 ];
 
 function escapeHtml(str) {

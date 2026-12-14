@@ -13,6 +13,8 @@ export const TABS = {
   MAGIC_ERASER: 'magic-eraser',
   PASSPORT_PHOTO: 'passport-photo',
   IMAGE_TO_TEXT: 'image-to-text',
+  BLUR_IMAGE: 'blur-image',
+  REMOVE_EXIF: 'remove-exif',
 
 
 

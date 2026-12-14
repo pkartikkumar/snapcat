@@ -32,6 +32,7 @@ const MagicEraserTool = React.lazy(() => import('./tools/MagicEraserTool'));
 const PassportPhotoTool = React.lazy(() => import('./tools/PassportPhotoTool'));
 const BlurImageTool = React.lazy(() => import('./tools/BlurImageTool'));
 const ImageToTextTool = React.lazy(() => import('./tools/ImageToTextTool'));
+const RemoveExifTool = React.lazy(() => import('./tools/RemoveExifTool'));
 
 const TOOL_CARDS = [
   {
@@ -151,6 +152,14 @@ const TOOL_CARDS = [
     icon: 'bi-file-text-fill',
     badge: 'New',
     seoTitle: 'Image to Text Converter (OCR) Online Free — 100+ Languages',
+  },
+  {
+    id: TABS.REMOVE_EXIF,
+    title: 'Remove EXIF & GPS Data',
+    desc: 'Inspect hidden GPS coordinates, camera model & timestamps, and strip all metadata locally.',
+    icon: 'bi-shield-check',
+    badge: 'New',
+    seoTitle: 'Remove EXIF & GPS Metadata from Photos Online Free — EXIF Viewer',
   },
 ];
 
@@ -495,6 +504,7 @@ export default function App() {
                 {activeTab === TABS.PASSPORT_PHOTO && <PassportPhotoTool />}
                 {activeTab === TABS.BLUR_IMAGE && <BlurImageTool />}
                 {activeTab === TABS.IMAGE_TO_TEXT && <ImageToTextTool />}
+                {activeTab === TABS.REMOVE_EXIF && <RemoveExifTool />}
               </Suspense>
             </div>
 
