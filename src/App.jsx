@@ -35,6 +35,7 @@ const ImageToTextTool = React.lazy(() => import('./tools/ImageToTextTool'));
 const RemoveExifTool = React.lazy(() => import('./tools/RemoveExifTool'));
 const ColorPickerTool = React.lazy(() => import('./tools/ColorPickerTool'));
 const CollageMakerTool = React.lazy(() => import('./tools/CollageMakerTool'));
+const QrCodeTool = React.lazy(() => import('./tools/QrCodeTool'));
 
 const TOOL_CARDS = [
   {
@@ -178,6 +179,14 @@ const TOOL_CARDS = [
     icon: 'bi-grid-1x2-fill',
     badge: 'New',
     seoTitle: 'Free Online Photo Collage & Grid Maker — No Watermark, No Upload',
+  },
+  {
+    id: TABS.QR_CODE,
+    title: 'QR Code Maker & Scanner',
+    desc: 'Generate custom QR codes (URL, UPI payment, Wi-Fi, Text) with logo & scan QR images locally.',
+    icon: 'bi-qr-code',
+    badge: 'New',
+    seoTitle: 'Free QR Code Generator & Scanner Online — UPI, Wi-Fi, URL & Logo (PNG/SVG)',
   },
 ];
 
@@ -525,6 +534,7 @@ export default function App() {
                 {activeTab === TABS.REMOVE_EXIF && <RemoveExifTool />}
                 {activeTab === TABS.COLOR_PICKER && <ColorPickerTool />}
                 {activeTab === TABS.COLLAGE_MAKER && <CollageMakerTool />}
+                {activeTab === TABS.QR_CODE && <QrCodeTool />}
               </Suspense>
             </div>
 

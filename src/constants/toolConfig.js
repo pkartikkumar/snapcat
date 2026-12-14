@@ -17,6 +17,7 @@ export const TABS = {
   REMOVE_EXIF: 'remove-exif',
   COLOR_PICKER: 'color-picker',
   COLLAGE_MAKER: 'collage-maker',
+  QR_CODE: 'qr-code',
 
 
 

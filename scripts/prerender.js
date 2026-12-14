@@ -255,6 +255,14 @@ const ROUTES = [
   h1: 'Photo Collage & Grid Maker — Combine Photos Online Free',
   body: 'Create high-resolution photo collages, Before & After side-by-side comparisons, and 2x2 or 3x3 grids directly in your browser with customizable borders, rounded corners, and zero watermarks.',
 },
+{
+  slug: 'qr-code',
+  title: 'Free QR Code Generator & Scanner Online — UPI, Wi-Fi & Logo — SnapCat',
+  description:
+    'Create custom QR codes for URLs, UPI payments, Wi-Fi networks, and text with custom colors and logo overlay—or scan QR codes from images locally in your browser.',
+  h1: 'QR Code Generator & Image Scanner — Free PNG & SVG QR Maker',
+  body: 'Generate high-resolution PNG and vector SVG QR codes for links, UPI payments, Wi-Fi logins, and text with custom colors and center logos, or scan QR codes from screenshots locally.',
+},
 ];
 
 function escapeHtml(str) {

@@ -160,4 +160,9 @@
   <changefreq>weekly</changefreq>
   <priority>0.85</priority>
 </url>
+<url>
+  <loc>https://www.snapcat.in/qr-code</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.85</priority>
+</url>
 </urlset>
