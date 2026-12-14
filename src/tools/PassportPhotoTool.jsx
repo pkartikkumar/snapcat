@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { removeBackground } from '@imgly/background-removal';
 
 const PRESETS = [
   {
@@ -74,7 +75,7 @@ async function canvasToTargetJpegBlob(canvas, targetKb) {
   }
 
   const maxBytes = targetKb * 1024;
-  let highBlob = await toBlob(0.95);
+  const highBlob = await toBlob(0.95);
   if (highBlob.size <= maxBytes) return highBlob;
 
   let low = 0.08;
@@ -96,13 +97,18 @@ async function canvasToTargetJpegBlob(canvas, targetKb) {
 }
 
 export default function PassportPhotoTool() {
-  const [imageObj, setImageObj] = useState(null);
-  const [baseName, setBaseName] = useState('passport-photo');
+  const [sourceFile, setSourceFile] = useState(null);
+  const [originalImg, setOriginalImg] = useState(null);
+  const [cutoutImg, setCutoutImg] = useState(null);
+  const [useCutout, setUseCutout] = useState(false);
+  const [removingBg, setRemovingBg] = useState(false);
+  const [bgError, setBgError] = useState('');
 
+  const [baseName, setBaseName] = useState('passport-photo');
   const [presetId, setPresetId] = useState('indian-passport');
   const [customW, setCustomW] = useState(413);
   const [customH, setCustomH] = useState(531);
-  const [targetKb, setTargetKb] = useState(0); // 0 = max quality, or KB limit (e.g. 20, 50)
+  const [targetKb, setTargetKb] = useState(0);
   const [bgColor, setBgColor] = useState('#ffffff');
 
   // Pan & Zoom state
@@ -125,6 +131,7 @@ export default function PassportPhotoTool() {
 
   const editorCanvasRef = useRef(null);
 
+  const activeImg = useCutout && cutoutImg ? cutoutImg : originalImg;
   const activePreset = PRESETS.find((p) => p.id === presetId) || PRESETS[0];
   const outWidth = presetId === 'custom' ? Math.max(40, Number(customW) || 400) : activePreset.width;
   const outHeight = presetId === 'custom' ? Math.max(40, Number(customH) || 500) : activePreset.height;
@@ -133,17 +140,60 @@ export default function PassportPhotoTool() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    setSourceFile(file);
     setBaseName(file.name.replace(/\.[^/.]+$/, ''));
+    setCutoutImg(null);
+    setUseCutout(false);
+    setBgError('');
     setSingleResult(null);
     setSheetResult(null);
 
     const img = new Image();
     img.onload = () => {
-      setImageObj(img);
+      setOriginalImg(img);
       setZoom(1);
       setOffset({ x: 0, y: 0 });
     };
     img.src = URL.createObjectURL(file);
+  };
+
+  const handleRemoveBg = async () => {
+    if (!sourceFile) return;
+
+    // If already computed for this photo, toggle back on immediately
+    if (cutoutImg) {
+      setUseCutout(true);
+      setSingleResult(null);
+      setSheetResult(null);
+      return;
+    }
+
+    setRemovingBg(true);
+    setBgError('');
+
+    try {
+      const transparentBlob = await removeBackground(sourceFile);
+      const cutoutUrl = URL.createObjectURL(transparentBlob);
+
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          setCutoutImg(img);
+          setUseCutout(true);
+          resolve();
+        };
+        img.onerror = reject;
+        img.src = cutoutUrl;
+      });
+
+      setSingleResult(null);
+      setSheetResult(null);
+    } catch (err) {
+      console.error(err);
+      setBgError(`Background removal failed: ${err?.message || 'Unable to run AI model in browser.'}`);
+    } finally {
+      setRemovingBg(false);
+    }
   };
 
   const handlePresetChange = (newId) => {
@@ -163,14 +213,14 @@ export default function PassportPhotoTool() {
 
   // Core renderer that draws the framed photo at exact target pixel dimensions
   const renderOutputCanvas = useCallback(() => {
-    if (!imageObj) return null;
+    if (!activeImg) return null;
 
     const canvas = document.createElement('canvas');
     canvas.width = outWidth;
     canvas.height = outHeight;
     const ctx = canvas.getContext('2d');
 
-    // 1. Background fill
+    // 1. Solid background fill (shows behind transparent cutout or outer edges)
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, outWidth, outHeight);
 
@@ -179,15 +229,15 @@ export default function PassportPhotoTool() {
     const photoAreaH = outHeight - stripHeight;
 
     // 3. Cover-fit + user zoom & pan
-    const baseScale = Math.max(outWidth / imageObj.width, photoAreaH / imageObj.height);
+    const baseScale = Math.max(outWidth / activeImg.width, photoAreaH / activeImg.height);
     const finalScale = baseScale * zoom;
-    const drawW = imageObj.width * finalScale;
-    const drawH = imageObj.height * finalScale;
+    const drawW = activeImg.width * finalScale;
+    const drawH = activeImg.height * finalScale;
 
     const drawX = (outWidth - drawW) / 2 + offset.x;
     const drawY = (photoAreaH - drawH) / 2 + offset.y;
 
-    ctx.drawImage(imageObj, drawX, drawY, drawW, drawH);
+    ctx.drawImage(activeImg, drawX, drawY, drawW, drawH);
 
     // 4. Optional Name & Date of Photo strip
     if (showDopStrip) {
@@ -205,9 +255,7 @@ export default function PassportPhotoTool() {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const formattedDate = photoDate
-        ? photoDate.split('-').reverse().join('/')
-        : '';
+      const formattedDate = photoDate ? photoDate.split('-').reverse().join('/') : '';
       const hasName = applicantName.trim().length > 0;
 
       if (hasName && formattedDate) {
@@ -227,9 +275,7 @@ export default function PassportPhotoTool() {
           outWidth - 10
         );
       } else {
-        const label = hasName
-          ? applicantName.trim().toUpperCase()
-          : `DOP: ${formattedDate}`;
+        const label = hasName ? applicantName.trim().toUpperCase() : `DOP: ${formattedDate}`;
         const fontPx = Math.max(10, Math.min(20, Math.floor(stripHeight * 0.48)));
         ctx.font = `700 ${fontPx}px Arial, sans-serif`;
         ctx.fillText(label, outWidth / 2, photoAreaH + stripHeight / 2, outWidth - 10);
@@ -244,12 +290,12 @@ export default function PassportPhotoTool() {
     }
 
     return canvas;
-  }, [imageObj, outWidth, outHeight, bgColor, zoom, offset, showDopStrip, applicantName, photoDate, addBorder]);
+  }, [activeImg, outWidth, outHeight, bgColor, zoom, offset, showDopStrip, applicantName, photoDate, addBorder]);
 
   // Update interactive preview canvas whenever settings change
   useEffect(() => {
     const previewCanvas = editorCanvasRef.current;
-    if (!previewCanvas || !imageObj) return;
+    if (!previewCanvas || !activeImg) return;
 
     const rendered = renderOutputCanvas();
     if (!rendered) return;
@@ -259,7 +305,7 @@ export default function PassportPhotoTool() {
     const ctx = previewCanvas.getContext('2d');
     ctx.drawImage(rendered, 0, 0);
 
-    // Draw subtle head/shoulder positioning guide on interactive preview only (not in exported file)
+    // Draw subtle head/shoulder positioning guide on interactive preview only
     if (presetId !== 'exam-signature') {
       ctx.save();
       ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
@@ -278,7 +324,7 @@ export default function PassportPhotoTool() {
       ctx.stroke();
       ctx.restore();
     }
-  }, [imageObj, outWidth, outHeight, presetId, renderOutputCanvas]);
+  }, [activeImg, outWidth, outHeight, presetId, renderOutputCanvas]);
 
   const handlePointerDown = (e) => {
     setDragging(true);
@@ -373,7 +419,7 @@ export default function PassportPhotoTool() {
 
   return (
     <div className="card border-0 shadow-sm rounded-4 p-4 bg-body">
-      {!imageObj ? (
+      {!originalImg ? (
         <label
           className="border border-2 border-dashed rounded-4 p-5 text-center d-block"
           style={{ cursor: 'pointer', borderColor: 'var(--primary-orange)' }}
@@ -387,7 +433,7 @@ export default function PassportPhotoTool() {
           <i className="bi bi-person-bounding-box fs-1 mb-2 d-block" style={{ color: 'var(--primary-orange)' }}></i>
           <h2 className="h5 fw-bold text-body mb-1">Select Photo for Passport, Visa or Exam Form</h2>
           <p className="text-secondary small mb-0">
-            Crop to Indian Passport (35×45mm), UPSC/SSC, IBPS, PAN, or US Visa sizes, compress to exact KB, and download a 4×6" print sheet locally.
+            Remove background with AI, crop to Indian Passport (35×45mm), UPSC/SSC, IBPS, or US Visa sizes, compress to exact KB, and download a 4×6" print sheet locally.
           </p>
         </label>
       ) : (
@@ -402,17 +448,21 @@ export default function PassportPhotoTool() {
               type="button"
               className="btn btn-sm btn-outline-secondary rounded-pill px-3"
               onClick={() => {
-                setImageObj(null);
+                setOriginalImg(null);
+                setCutoutImg(null);
+                setSourceFile(null);
                 setSingleResult(null);
                 setSheetResult(null);
+                setBgError('');
               }}
+              disabled={removingBg}
             >
               Change Photo
             </button>
           </div>
 
           <div className="row g-4 align-items-start">
-            {/* Left Column: Interactive Framing Preview */}
+            {/* Left Column: Interactive Framing Preview + AI Background Removal */}
             <div className="col-12 col-md-5 text-center">
               <div className="p-3 rounded-4 bg-body-tertiary border">
                 <div className="small text-secondary mb-2">
@@ -436,6 +486,38 @@ export default function PassportPhotoTool() {
                     }}
                   />
                 </div>
+
+                {/* One-Click AI Background Removal Controls */}
+                <div className="mt-3 d-flex flex-wrap justify-content-center gap-2">
+                  {!useCutout ? (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold"
+                      onClick={handleRemoveBg}
+                      disabled={removingBg}
+                    >
+                      <i className="bi bi-stars me-1"></i>
+                      {removingBg ? 'Removing Background (AI)...' : 'Remove Background (AI)'}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                      onClick={() => {
+                        setUseCutout(false);
+                        setSingleResult(null);
+                      }}
+                    >
+                      <i className="bi bi-arrow-counterclockwise me-1"></i>Restore Original BG
+                    </button>
+                  )}
+                </div>
+
+                {bgError && (
+                  <div className="alert alert-danger small py-2 px-3 mt-2 mb-0 text-start">
+                    {bgError}
+                  </div>
+                )}
 
                 {/* Zoom Slider */}
                 <div className="mt-3 px-2">
@@ -636,7 +718,7 @@ export default function PassportPhotoTool() {
                 type="button"
                 className="btn btn-snapcat rounded-pill px-5 py-2 fw-semibold w-100"
                 onClick={handleGenerate}
-                disabled={generating}
+                disabled={generating || removingBg}
               >
                 {generating ? 'Generating Passport Photo...' : 'Create Passport Photo & Print Sheet'}
               </button>

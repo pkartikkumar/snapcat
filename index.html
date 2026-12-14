@@ -15,7 +15,7 @@
     <meta name="title" content="SnapCat — Fast, Free &amp; 100% Private In-Browser Image &amp; PDF Suite" />
     <meta
       name="description"
-      content="Compress images to 5 KB, merge &amp; compress PDFs with PDFMan, remove backgrounds with AI cutout, resize, convert formats, compile A4 PDFs, crop, and watermark photos. 100% client-side with zero file uploads."
+      content="Compress images to 5 KB, create Passport &amp; exam photos (20KB–50KB), merge, split &amp; convert PDFs with PDFMan, upscale images with AI, erase objects, and remove backgrounds. 100% client-side with zero file uploads."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="SnapCat" />
@@ -28,7 +28,7 @@
     <meta property="og:title" content="SnapCat — Fast, Free &amp; Private In-Browser Image &amp; PDF Suite" />
     <meta
       property="og:description"
-      content="Process pictures and PDFs directly in your browser. Micro-compression down to 5 KB, PDF merge &amp; compression, instant AI background removal, and multi-image A4 PDF creation without uploading files to servers."
+      content="Process pictures and PDFs directly in your browser. Micro-compression down to 5 KB, Passport photo maker, PDFMan merge/split/convert tools, AI background removal, AI upscaler, and Magic Eraser without uploading files to servers."
     />
     <meta property="og:image" content="https://www.snapcat.in/og-preview.png" />
 
@@ -38,7 +38,7 @@
     <meta name="twitter:title" content="SnapCat — Free &amp; Private In-Browser Image &amp; PDF Tools" />
     <meta
       name="twitter:description"
-      content="Compress, merge PDFs, remove backgrounds, resize, and convert images privately in your browser with zero server tracking."
+      content="Compress, make passport photos, merge &amp; convert PDFs, remove backgrounds, upscale, and erase objects privately in your browser with zero server tracking."
     />
     <meta name="twitter:image" content="https://www.snapcat.in/og-preview.png" />
 
@@ -61,8 +61,12 @@
             },
             "featureList": [
               "Compress JPG, PNG, SVG and WebP down to 5 KB and 20 KB",
-              "PDFMan Suite: Merge PDF, Compress PDF, and Convert Images to PDF",
+              "Passport Photo & Exam Form Resizer (35x45mm, UPSC, SSC, IBPS, 20KB-50KB & 4x6 Print Sheet)",
+              "PDFMan Suite: Merge, Split, Compress, Organize, Watermark & Protect PDFs",
+              "PDF Converter Suite: PDF to Word, PowerPoint, Excel, Text, JPG/PNG & Office to PDF",
               "100% Client-Side AI Background Remover & Transparent PNG Maker",
+              "AI Image Upscaler & Resolution Enhancer",
+              "AI Magic Eraser Object & Blemish Remover",
               "Bulk Image Resizer by Exact Pixel Dimensions or Percentage",
               "Batch Image Format Converter (WebP, PNG, JPG, HEIC)",
               "Multi-Image to Printable A4 PDF Compiler",
@@ -70,7 +74,7 @@
               "HTML & Webpage URL to High-DPI Image Converter",
               "Batch Photo Watermarking with Custom Text or Logo"
             ],
-            "description": "Browser-native image and PDF editing suite featuring deep compression down to 5 KB for government portals, PDFMan merge & compression tools, AI background cutout, format conversion, cropping, and watermarking without server uploads."
+            "description": "Browser-native image and PDF editing suite featuring deep compression down to 5 KB for government portals, Passport photo maker, PDFMan merge, split, convert & security tools, AI background cutout, AI upscaler, Magic Eraser, format conversion, cropping, and watermarking without server uploads."
           },
           {
             "@type": "FAQPage",
@@ -85,10 +89,18 @@
               },
               {
                 "@type": "Question",
-                "name": "Can I compress photos and PDFs down to 20 KB or 100 KB for exam portals?",
+                "name": "Can I create passport photos and compress files down to 20 KB or 50 KB for exam portals?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. SnapCat's Compress Image and Compress PDF tools include micro-size presets down to 5 KB, 20 KB, 50 KB, and 100 KB designed for SSC, UPSC, state exam, and visa application forms."
+                  "text": "Yes. SnapCat's Passport Photo Maker, Compress Image, and Compress PDF tools include presets for Indian Passport (35x45mm), UPSC, SSC, IBPS, and micro-size targets down to 5 KB, 20 KB, 50 KB, and 100 KB."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert PDF to Word, Excel, PowerPoint, or password-protect PDFs offline in my browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. PDFMan includes 15 browser-native PDF tools including Merge, Split, Compress, Organize, PDF to Word/PPT/Excel/Text/JPG, Office to PDF, Watermark, and Password Protect with zero uploads."
                 }
               },
               {
@@ -111,21 +123,39 @@
       <!-- Static SEO fallback replaced immediately when React mounts -->
       <header>
         <h1>SnapCat — Fast, Free &amp; 100% Private In-Browser Image &amp; PDF Suite</h1>
-        <p>Compress images down to 5 KB, merge &amp; compress PDFs with PDFMan, remove backgrounds with AI cutout, resize, convert formats, crop, and watermark photos 100% locally in your browser.</p>
+        <p>Compress images down to 5 KB, make Passport &amp; exam photos (20KB–50KB), merge, split &amp; convert PDFs with PDFMan, upscale images with AI, erase objects, and remove backgrounds 100% locally in your browser.</p>
       </header>
       <nav aria-label="Image and PDF Tools Directory">
         <ul>
+          <!-- Image Tools -->
           <li><a href="/compress">Compress Image — Reduce JPG, PNG, WebP down to 5 KB &amp; 20 KB</a></li>
-          <li><a href="/pdfman">PDFMan — Free Online PDF Tools Suite (Merge, Split, Compress, Convert)</a></li>
-          <li><a href="/merge-pdf">Merge PDF — Combine Multiple PDFs Locally in Browser</a></li>
-          <li><a href="/compress-pdf">Compress PDF — Reduce PDF File Size Locally in Browser</a></li>
-          <li><a href="/resize">Resize Image — Bulk Pixel &amp; Percentage Image Resizer</a></li>
+          <li><a href="/passport-photo">Passport &amp; Exam Photo Maker — 35×45mm, UPSC/SSC (20KB–50KB) &amp; 4×6 Print Sheet</a></li>
           <li><a href="/transparent">Transparent PNG — Free In-Browser AI Background Remover</a></li>
+          <li><a href="/upscale">AI Image Upscaler — Enhance &amp; Upscale Photo Resolution Locally</a></li>
+          <li><a href="/magic-eraser">Magic Eraser — Remove Unwanted Objects &amp; Blemishes with Local AI</a></li>
+          <li><a href="/resize">Resize Image — Bulk Pixel &amp; Percentage Image Resizer</a></li>
           <li><a href="/convert">Convert Format — Bulk WebP, PNG, JPG &amp; HEIC Converter</a></li>
           <li><a href="/pdf">Images to PDF — Combine Multiple Photos into Printable A4 PDF</a></li>
           <li><a href="/editor">Crop &amp; Edit — Free Online Photo Cropper &amp; Aspect Ratio Tool</a></li>
           <li><a href="/html-to-image">HTML to Image — Webpage URL &amp; Code Snapshot Generator</a></li>
           <li><a href="/watermark">Watermark Image — Batch Text &amp; Logo Photo Watermarking</a></li>
+
+          <!-- PDFMan Suite -->
+          <li><a href="/pdfman">PDFMan — Free Online PDF Tools Suite (Merge, Split, Compress, Convert)</a></li>
+          <li><a href="/merge-pdf">Merge PDF — Combine Multiple PDFs Locally in Browser</a></li>
+          <li><a href="/split-pdf">Split PDF — Extract Pages or Split PDFs Locally in Browser</a></li>
+          <li><a href="/compress-pdf">Compress PDF — Reduce PDF File Size Locally in Browser</a></li>
+          <li><a href="/organize-pdf">Organize &amp; Rotate PDF — Reorder, Rotate &amp; Delete PDF Pages</a></li>
+          <li><a href="/pdf-to-word">PDF to Word — Convert PDF to Editable DOCX Locally in Browser</a></li>
+          <li><a href="/pdf-to-ppt">PDF to PowerPoint — Convert PDF to Editable PPTX Slides</a></li>
+          <li><a href="/pdf-to-excel">PDF to Excel — Extract PDF Tables into XLSX Spreadsheets</a></li>
+          <li><a href="/pdf-to-text">PDF to Text — Extract Plain Text (.TXT) from PDF Locally</a></li>
+          <li><a href="/pdf-to-image">PDF to JPG / PNG — Convert PDF Pages to High-Res Images</a></li>
+          <li><a href="/word-to-pdf">Word to PDF — Convert DOCX Documents to PDF in Browser</a></li>
+          <li><a href="/ppt-to-pdf">PowerPoint to PDF — Convert PPTX Slideshows to PDF in Browser</a></li>
+          <li><a href="/excel-to-pdf">Excel to PDF — Convert XLSX &amp; CSV Spreadsheets to PDF</a></li>
+          <li><a href="/watermark-pdf">Watermark PDF — Stamp Text, Logos &amp; Page Numbers on PDF</a></li>
+          <li><a href="/protect-pdf">Protect PDF — Encrypt &amp; Password Protect PDFs Locally</a></li>
         </ul>
       </nav>
     </div>
