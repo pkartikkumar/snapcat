@@ -215,6 +215,14 @@ const ROUTES = [
   h1: 'Passport Photo & Exam Form Resizer — 35×45mm, 20KB–50KB & 4×6 Print Sheet',
   body: 'Crop and resize photos to exact Indian Passport (35x45mm), UPSC, SSC, IBPS, PAN, and US Visa dimensions with Name & Date of Photo (DOP) strip, exact KB compression, and printable 4x6 sheets locally in your browser.',
 },
+{
+  slug: 'blur-image',
+  title: 'Blur Face & Censor Image Online Free — No Upload — SnapCat',
+  description:
+    'Blur faces, pixelate phone numbers, or blackout sensitive details in photos and screenshots 100% locally in your browser with zero server uploads.',
+  h1: 'Blur & Redact Image — Blur Faces & Censor Screenshots Locally in Browser',
+  body: 'Protect your privacy before sharing photos or screenshots online. Drag boxes or brush over faces, ID numbers, and personal data to blur, pixelate, or blackout locally with zero uploads.',
+},
 ];
 
 function escapeHtml(str) {

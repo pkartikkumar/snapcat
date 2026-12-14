@@ -11,6 +11,8 @@ export const TABS = {
   AI_GENERATE: 'ai-generate',
   UPSCALE: 'upscale',
   MAGIC_ERASER: 'magic-eraser',
+  PASSPORT_PHOTO: 'passport-photo',
+  
 
 
   // PDFMan Hub & Tools

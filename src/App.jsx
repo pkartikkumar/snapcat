@@ -30,6 +30,7 @@ const WatermarkTool = React.lazy(() => import('./tools/WatermarkTool'));
 const UpscaleTool = React.lazy(() => import('./tools/UpscaleTool'));
 const MagicEraserTool = React.lazy(() => import('./tools/MagicEraserTool'));
 const PassportPhotoTool = React.lazy(() => import('./tools/PassportPhotoTool'));
+const BlurImageTool = React.lazy(() => import('./tools/BlurImageTool'));
 
 const TOOL_CARDS = [
   {
@@ -133,6 +134,14 @@ const TOOL_CARDS = [
     icon: 'bi-person-bounding-box',
     badge: 'New',
     seoTitle: 'Passport Size Photo Maker & Exam Form Resizer Online Free (20KB–50KB)',
+  },
+  {
+    id: TABS.BLUR_IMAGE,
+    title: 'Blur & Redact Image',
+    desc: 'Blur faces, pixelate numbers, or blackout sensitive info on photos & screenshots locally.',
+    icon: 'bi-eye-slash-fill',
+    badge: 'New',
+    seoTitle: 'Blur Face & Censor Sensitive Info in Image Online Free',
   },
 ];
 
@@ -475,6 +484,7 @@ export default function App() {
                 {activeTab === TABS.HTML_TO_IMAGE && <HtmlToImageTool />}
                 {activeTab === TABS.WATERMARK && <WatermarkTool />}
                 {activeTab === TABS.PASSPORT_PHOTO && <PassportPhotoTool />}
+                {activeTab === TABS.BLUR_IMAGE && <BlurImageTool />}
               </Suspense>
             </div>
 
