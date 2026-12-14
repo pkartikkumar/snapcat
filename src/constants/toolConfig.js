@@ -20,6 +20,7 @@ export const TABS = {
   QR_CODE: 'qr-code',
   IMAGE_TO_BASE64: 'image-to-base64',
   STICKER_MAKER: 'sticker-maker',
+  MARKETPLACE_FIXER: 'marketplace-fixer',
 
 
 

@@ -38,6 +38,7 @@ const CollageMakerTool = React.lazy(() => import('./tools/CollageMakerTool'));
 const QrCodeTool = React.lazy(() => import('./tools/QrCodeTool'));
 const ImageToBase64Tool = React.lazy(() => import('./tools/ImageToBase64Tool'));
 const StickerPackBuilderTool = React.lazy(() => import('./tools/StickerPackBuilderTool'));
+const MarketplaceFixerTool = React.lazy(() => import('./tools/MarketplaceFixerTool'));
 
 const TOOL_CARDS = [
   {
@@ -206,6 +207,14 @@ const TOOL_CARDS = [
     badge: 'New',
     seoTitle: 'Batch WhatsApp & Telegram Die-Cut Sticker Pack Maker Online Free (512×512 WebP)',
   },
+{
+    id: TABS.MARKETPLACE_FIXER,
+    title: 'Amazon & Flipkart Photo Fixer',
+    desc: 'Batch-apply pure #FFFFFF background, 85% product framing, 2000×2000 px sizing & sRGB output locally.',
+    icon: 'bi-shop-window',
+    badge: 'New',
+    seoTitle: 'Amazon, Flipkart & Meesho Product Photo Compliance Auto-Fixer (2000×2000 #FFFFFF)',
+  },  
 ];
 
 const ALL_ROUTE_META = [
@@ -555,6 +564,7 @@ export default function App() {
                 {activeTab === TABS.QR_CODE && <QrCodeTool />}
                 {activeTab === TABS.IMAGE_TO_BASE64 && <ImageToBase64Tool />}
                 {activeTab === TABS.STICKER_MAKER && <StickerPackBuilderTool />}
+                {activeTab === TABS.MARKETPLACE_FIXER && <MarketplaceFixerTool />}
               </Suspense>
             </div>
 

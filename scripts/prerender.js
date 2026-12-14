@@ -279,6 +279,14 @@ const ROUTES = [
   h1: 'Batch Die-Cut Sticker Pack Builder — WhatsApp & Telegram 512×512 WebP',
   body: 'Drop multiple photos to strip backgrounds locally in your browser, apply a smooth white die-cut outline and drop shadow, resize to exact 512x512 WebP under 100 KB, and download a complete WhatsApp and Telegram sticker pack ZIP.',
 },
+{
+  slug: 'marketplace-photo-fixer',
+  title: 'Amazon, Flipkart & Meesho Product Photo Compliance Fixer (2000×2000 #FFFFFF) — SnapCat',
+  description:
+    'Batch convert raw product photos into Amazon, Flipkart, and Meesho compliant main listing images with pure #FFFFFF background, 85% auto-centering, 2000x2000 px resolution, and sRGB output locally.',
+  h1: 'Marketplace Product Photo Compliance Fixer — Amazon, Flipkart & Meesho',
+  body: 'Batch-prepare e-commerce product images for Amazon, Flipkart, and Meesho directly in your browser with automatic background removal, pure #FFFFFF white background, 85% product framing, and 2000x2000 px sRGB export.',
+},
 ];
 
 function escapeHtml(str) {
