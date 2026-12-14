@@ -29,6 +29,7 @@ const HtmlToImageTool = React.lazy(() => import('./tools/HtmlToImageTool'));
 const WatermarkTool = React.lazy(() => import('./tools/WatermarkTool'));
 const UpscaleTool = React.lazy(() => import('./tools/UpscaleTool'));
 const MagicEraserTool = React.lazy(() => import('./tools/MagicEraserTool'));
+const PassportPhotoTool = React.lazy(() => import('./tools/PassportPhotoTool'));
 
 const TOOL_CARDS = [
   {
@@ -124,6 +125,14 @@ const TOOL_CARDS = [
     icon: 'bi-shield-shaded',
     iconColor: '#06b6d4',
     seoTitle: 'Batch Watermark Photos with Text or Logo',
+  },
+  {
+    id: TABS.PASSPORT_PHOTO,
+    title: 'Passport & Exam Photo',
+    desc: 'Crop to Indian Passport (35×45mm), UPSC/SSC, IBPS, or US Visa sizes, compress to 20KB–50KB, and export a 4×6" print sheet.',
+    icon: 'bi-person-bounding-box',
+    badge: 'New',
+    seoTitle: 'Passport Size Photo Maker & Exam Form Resizer Online Free (20KB–50KB)',
   },
 ];
 
@@ -465,6 +474,7 @@ export default function App() {
                 {activeTab === TABS.EDITOR && <EditorTool />}
                 {activeTab === TABS.HTML_TO_IMAGE && <HtmlToImageTool />}
                 {activeTab === TABS.WATERMARK && <WatermarkTool />}
+                {activeTab === TABS.PASSPORT_PHOTO && <PassportPhotoTool />}
               </Suspense>
             </div>
 

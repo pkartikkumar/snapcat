@@ -207,6 +207,14 @@ const ROUTES = [
     h1: 'Magic Eraser — Remove Unwanted Objects & Blemishes Locally with AI',
     body: 'Paint over unwanted objects, date stamps, or background clutter and erase them cleanly inside your browser without uploading private photos.',
   },
+  {
+  slug: 'passport-photo',
+  title: 'Passport Size Photo Maker & Exam Form Resizer (20KB–50KB) — SnapCat',
+  description:
+    'Create Indian Passport (35x45mm), UPSC, SSC, IBPS, PAN Card, and US Visa photos online free. Add Name & Date of Photo (DOP), compress to 20KB–50KB, and download a 4x6 print sheet locally.',
+  h1: 'Passport Photo & Exam Form Resizer — 35×45mm, 20KB–50KB & 4×6 Print Sheet',
+  body: 'Crop and resize photos to exact Indian Passport (35x45mm), UPSC, SSC, IBPS, PAN, and US Visa dimensions with Name & Date of Photo (DOP) strip, exact KB compression, and printable 4x6 sheets locally in your browser.',
+},
 ];
 
 function escapeHtml(str) {
