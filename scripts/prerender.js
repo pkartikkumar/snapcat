@@ -271,6 +271,14 @@ const ROUTES = [
   h1: 'Image to Base64 & Data URI Encoder / Decoder — Local Browser Tool',
   body: 'Encode any image into a Base64 string or Data URI for HTML, CSS, and JSON APIs, or decode raw Base64 strings back into PNG, JPG, WebP, or SVG files locally.',
 },
+{
+  slug: 'sticker-maker',
+  title: 'Batch WhatsApp & Telegram Die-Cut Sticker Pack Maker (512×512 WebP) — SnapCat',
+  description:
+    'Batch convert 5–10 photos into die-cut WhatsApp and Telegram stickers with local AI background removal, white sticker outlines, drop shadows, and <100 KB 512x512 WebP ZIP export.',
+  h1: 'Batch Die-Cut Sticker Pack Builder — WhatsApp & Telegram 512×512 WebP',
+  body: 'Drop multiple photos to strip backgrounds locally in your browser, apply a smooth white die-cut outline and drop shadow, resize to exact 512x512 WebP under 100 KB, and download a complete WhatsApp and Telegram sticker pack ZIP.',
+},
 ];
 
 function escapeHtml(str) {

@@ -37,6 +37,7 @@ const ColorPickerTool = React.lazy(() => import('./tools/ColorPickerTool'));
 const CollageMakerTool = React.lazy(() => import('./tools/CollageMakerTool'));
 const QrCodeTool = React.lazy(() => import('./tools/QrCodeTool'));
 const ImageToBase64Tool = React.lazy(() => import('./tools/ImageToBase64Tool'));
+const StickerPackBuilderTool = React.lazy(() => import('./tools/StickerPackBuilderTool'));
 
 const TOOL_CARDS = [
   {
@@ -197,6 +198,14 @@ const TOOL_CARDS = [
   badge: 'New',
   seoTitle: 'Image to Base64 & Data URI Converter / Decoder Online Free',
 },
+{
+    id: TABS.STICKER_MAKER,
+    title: 'Batch Die-Cut Sticker Maker',
+    desc: 'Drop 5–10 photos, strip backgrounds locally, add white die-cut outlines & export a 512×512 WebP WhatsApp/Telegram ZIP pack.',
+    icon: 'bi-emoji-smile-fill',
+    badge: 'New',
+    seoTitle: 'Batch WhatsApp & Telegram Die-Cut Sticker Pack Maker Online Free (512×512 WebP)',
+  },
 ];
 
 const ALL_ROUTE_META = [
@@ -545,6 +554,7 @@ export default function App() {
                 {activeTab === TABS.COLLAGE_MAKER && <CollageMakerTool />}
                 {activeTab === TABS.QR_CODE && <QrCodeTool />}
                 {activeTab === TABS.IMAGE_TO_BASE64 && <ImageToBase64Tool />}
+                {activeTab === TABS.STICKER_MAKER && <StickerPackBuilderTool />}
               </Suspense>
             </div>
 
