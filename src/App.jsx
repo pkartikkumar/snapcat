@@ -31,6 +31,7 @@ const UpscaleTool = React.lazy(() => import('./tools/UpscaleTool'));
 const MagicEraserTool = React.lazy(() => import('./tools/MagicEraserTool'));
 const PassportPhotoTool = React.lazy(() => import('./tools/PassportPhotoTool'));
 const BlurImageTool = React.lazy(() => import('./tools/BlurImageTool'));
+const ImageToTextTool = React.lazy(() => import('./tools/ImageToTextTool'));
 
 const TOOL_CARDS = [
   {
@@ -142,6 +143,14 @@ const TOOL_CARDS = [
     icon: 'bi-eye-slash-fill',
     badge: 'New',
     seoTitle: 'Blur Face & Censor Sensitive Info in Image Online Free',
+  },
+  {
+    id: TABS.IMAGE_TO_TEXT,
+    title: 'Image to Text (OCR)',
+    desc: 'Extract editable text from screenshots & scanned notes in 100+ languages (English, Hindi, Marathi, Telugu, Tamil & more).',
+    icon: 'bi-file-text-fill',
+    badge: 'New',
+    seoTitle: 'Image to Text Converter (OCR) Online Free — 100+ Languages',
   },
 ];
 
@@ -485,6 +494,7 @@ export default function App() {
                 {activeTab === TABS.WATERMARK && <WatermarkTool />}
                 {activeTab === TABS.PASSPORT_PHOTO && <PassportPhotoTool />}
                 {activeTab === TABS.BLUR_IMAGE && <BlurImageTool />}
+                {activeTab === TABS.IMAGE_TO_TEXT && <ImageToTextTool />}
               </Suspense>
             </div>
 

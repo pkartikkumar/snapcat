@@ -12,7 +12,8 @@ export const TABS = {
   UPSCALE: 'upscale',
   MAGIC_ERASER: 'magic-eraser',
   PASSPORT_PHOTO: 'passport-photo',
-  
+  IMAGE_TO_TEXT: 'image-to-text',
+
 
 
   // PDFMan Hub & Tools

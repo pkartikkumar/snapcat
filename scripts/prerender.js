@@ -223,6 +223,14 @@ const ROUTES = [
   h1: 'Blur & Redact Image — Blur Faces & Censor Screenshots Locally in Browser',
   body: 'Protect your privacy before sharing photos or screenshots online. Drag boxes or brush over faces, ID numbers, and personal data to blur, pixelate, or blackout locally with zero uploads.',
 },
+{
+    slug: 'image-to-text',
+    title: 'Image to Text Converter (OCR) Online Free — 100+ Languages — SnapCat',
+    description:
+      'Extract editable text from images, screenshots, receipts, and scanned documents in English, Hindi, Marathi, Telugu, Tamil, Japanese, and 100+ languages locally in your browser.',
+    h1: 'Image to Text (OCR) — Extract Text from Images & Screenshots Locally',
+    body: 'Convert JPG, PNG, and WebP screenshots or scanned notes into selectable text, TXT, or editable Word (.DOCX) files across 100+ languages right inside your browser with zero file uploads.',
+  },
 ];
 
 function escapeHtml(str) {
