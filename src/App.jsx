@@ -33,6 +33,7 @@ const PassportPhotoTool = React.lazy(() => import('./tools/PassportPhotoTool'));
 const BlurImageTool = React.lazy(() => import('./tools/BlurImageTool'));
 const ImageToTextTool = React.lazy(() => import('./tools/ImageToTextTool'));
 const RemoveExifTool = React.lazy(() => import('./tools/RemoveExifTool'));
+const ColorPickerTool = React.lazy(() => import('./tools/ColorPickerTool'));
 
 const TOOL_CARDS = [
   {
@@ -160,6 +161,14 @@ const TOOL_CARDS = [
     icon: 'bi-shield-check',
     badge: 'New',
     seoTitle: 'Remove EXIF & GPS Metadata from Photos Online Free — EXIF Viewer',
+  },
+  {
+    id: TABS.COLOR_PICKER,
+    title: 'Color Picker & Palette',
+    desc: 'Pick exact HEX, RGB & HSL colors from any photo and extract dominant palettes locally.',
+    icon: 'bi-eyedropper',
+    badge: 'New',
+    seoTitle: 'Image Color Picker & Palette Extractor Online Free — HEX, RGB & HSL',
   },
 ];
 
@@ -505,6 +514,7 @@ export default function App() {
                 {activeTab === TABS.BLUR_IMAGE && <BlurImageTool />}
                 {activeTab === TABS.IMAGE_TO_TEXT && <ImageToTextTool />}
                 {activeTab === TABS.REMOVE_EXIF && <RemoveExifTool />}
+                {activeTab === TABS.COLOR_PICKER && <ColorPickerTool />}
               </Suspense>
             </div>
 

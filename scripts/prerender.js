@@ -239,6 +239,14 @@ const ROUTES = [
   h1: 'Remove EXIF & GPS Metadata — Photo Metadata Viewer & Privacy Cleaner',
   body: 'Inspect embedded camera EXIF tags and GPS coordinates in JPG, PNG, and WebP photos and export a clean, metadata-free copy directly inside your browser.',
 },
+{
+  slug: 'color-picker',
+  title: 'Image Color Picker & Palette Extractor Online Free — HEX, RGB & HSL — SnapCat',
+  description:
+    'Pick exact HEX, RGB, and HSL colors from any image or screenshot and extract dominant brand color palettes with CSS export locally in your browser.',
+  h1: 'Image Color Picker & Palette Extractor — Get HEX, RGB & HSL Codes',
+  body: 'Sample any pixel color from JPG, PNG, or WebP images and automatically extract dominant color palettes as HEX, RGB, HSL, CSS variables, or downloadable PNG swatch cards.',
+},
 ];
 
 function escapeHtml(str) {

@@ -15,6 +15,7 @@ export const TABS = {
   IMAGE_TO_TEXT: 'image-to-text',
   BLUR_IMAGE: 'blur-image',
   REMOVE_EXIF: 'remove-exif',
+  COLOR_PICKER: 'color-picker',
 
 
 
