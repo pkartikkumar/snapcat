@@ -303,6 +303,14 @@ const ROUTES = [
   h1: 'Thermal Stencil Line Extractor — Photo to Tattoo Stencil & Coloring Page',
   body: 'Convert any reference photo into clean, printable black-and-white outline stencils directly in your browser using Canny edge detection and non-maximum suppression line-thinning, with horizontal mirror flip and A4 PDF export.',
 },
+{
+  slug: 'image-to-svg',
+  title: 'PNG & JPG to SVG Vector Tracer Online Free — Convert Logos & Stencils to SVG — SnapCat',
+  description:
+    'Convert PNG, JPG, and WebP stencils, logos, signatures, and black-and-white line art into clean, scalable SVG paths and React JSX components 100% locally in your browser.',
+  h1: 'Bitmap to SVG Vector Tracer — Convert Stencils & Line Art to Scalable SVG',
+  body: 'Trace raster PNG, JPG, and WebP logos, stencils, and line art into infinitely scalable SVG vector paths and React JSX components directly in your browser with adjustable threshold, node simplification, and Bezier smoothing.',
+},
 ];
 
 function escapeHtml(str) {

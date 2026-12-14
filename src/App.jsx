@@ -41,6 +41,7 @@ const StickerPackBuilderTool = React.lazy(() => import('./tools/StickerPackBuild
 const MarketplaceFixerTool = React.lazy(() => import('./tools/MarketplaceFixerTool'));
 const ProductColorVariantsTool = React.lazy(() => import('./tools/ProductColorVariantsTool'));
 const StencilMakerTool = React.lazy(() => import('./tools/StencilMakerTool'));
+const ImageToSvgTool = React.lazy(() => import('./tools/ImageToSvgTool'));
 
 const TOOL_CARDS = [
   {
@@ -232,6 +233,14 @@ const TOOL_CARDS = [
     icon: 'bi-vector-pen',
     badge: 'New',
     seoTitle: 'Photo to Stencil & Line Art Converter Online Free — Tattoo Transfer & Coloring Pages',
+  },
+  {
+    id: TABS.IMAGE_TO_SVG,
+    title: 'Bitmap to SVG Vector Tracer',
+    desc: 'Trace stencils, logos, signatures & black-and-white line art into infinitely scalable SVG paths & JSX locally.',
+    icon: 'bi-bezier2',
+    badge: 'New',
+    seoTitle: 'PNG & JPG to SVG Vector Tracer Online Free — Convert Stencils & Logos to Scalable Vector',
   },    
 ];
 
@@ -585,6 +594,7 @@ export default function App() {
                 {activeTab === TABS.MARKETPLACE_FIXER && <MarketplaceFixerTool />}
                 {activeTab === TABS.PRODUCT_VARIANTS && <ProductColorVariantsTool />}
                 {activeTab === TABS.STENCIL_MAKER && <StencilMakerTool />}
+                {activeTab === TABS.IMAGE_TO_SVG && <ImageToSvgTool />}
               </Suspense>
             </div>
 

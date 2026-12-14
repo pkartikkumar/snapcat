@@ -23,6 +23,7 @@ export const TABS = {
   MARKETPLACE_FIXER: 'marketplace-fixer',
   PRODUCT_VARIANTS: 'product-variants',
   STENCIL_MAKER: 'stencil-maker',
+  IMAGE_TO_SVG: 'image-to-svg',
 
 
 
