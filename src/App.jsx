@@ -39,6 +39,7 @@ const QrCodeTool = React.lazy(() => import('./tools/QrCodeTool'));
 const ImageToBase64Tool = React.lazy(() => import('./tools/ImageToBase64Tool'));
 const StickerPackBuilderTool = React.lazy(() => import('./tools/StickerPackBuilderTool'));
 const MarketplaceFixerTool = React.lazy(() => import('./tools/MarketplaceFixerTool'));
+const ProductColorVariantsTool = React.lazy(() => import('./tools/ProductColorVariantsTool'));
 
 const TOOL_CARDS = [
   {
@@ -214,7 +215,15 @@ const TOOL_CARDS = [
     icon: 'bi-shop-window',
     badge: 'New',
     seoTitle: 'Amazon, Flipkart & Meesho Product Photo Compliance Auto-Fixer (2000×2000 #FFFFFF)',
-  },  
+  },
+{
+    id: TABS.PRODUCT_VARIANTS,
+    title: 'Product Color-Variant Maker',
+    desc: 'Mask a t-shirt, mug, or phone case once and batch-export 10+ realistic color variants in a ZIP.',
+    icon: 'bi-palette2',
+    badge: 'New',
+    seoTitle: 'Batch Product Color Variant Generator Online Free — Recolor T-Shirts, Mugs & Mockups',
+  },    
 ];
 
 const ALL_ROUTE_META = [
@@ -565,6 +574,7 @@ export default function App() {
                 {activeTab === TABS.IMAGE_TO_BASE64 && <ImageToBase64Tool />}
                 {activeTab === TABS.STICKER_MAKER && <StickerPackBuilderTool />}
                 {activeTab === TABS.MARKETPLACE_FIXER && <MarketplaceFixerTool />}
+                {activeTab === TABS.PRODUCT_VARIANTS && <ProductColorVariantsTool />}
               </Suspense>
             </div>
 

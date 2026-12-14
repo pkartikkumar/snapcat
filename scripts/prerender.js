@@ -287,6 +287,14 @@ const ROUTES = [
   h1: 'Marketplace Product Photo Compliance Fixer — Amazon, Flipkart & Meesho',
   body: 'Batch-prepare e-commerce product images for Amazon, Flipkart, and Meesho directly in your browser with automatic background removal, pure #FFFFFF white background, 85% product framing, and 2000x2000 px sRGB export.',
 },
+{
+  slug: 'product-color-variants',
+  title: 'Batch Product Color Variant Generator Online Free — Recolor Apparel & Mockups — SnapCat',
+  description:
+    'Upload one product photo (t-shirt, mug, or phone case), mask the surface once, and batch-export 10+ realistic color variants in a ZIP while preserving shadows and fabric texture locally.',
+  h1: 'Batch Product Color-Variant Generator — Recolor Mockups & Apparel',
+  body: 'Upload a single product photo, mask the apparel or merchandise area once with Magic Wand or Brush, and batch-export 10+ realistic color variants in a ZIP using luminosity-preserving HSL blending.',
+},
 ];
 
 function escapeHtml(str) {

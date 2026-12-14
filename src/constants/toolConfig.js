@@ -21,6 +21,7 @@ export const TABS = {
   IMAGE_TO_BASE64: 'image-to-base64',
   STICKER_MAKER: 'sticker-maker',
   MARKETPLACE_FIXER: 'marketplace-fixer',
+  PRODUCT_VARIANTS: 'product-variants',
 
 
 
