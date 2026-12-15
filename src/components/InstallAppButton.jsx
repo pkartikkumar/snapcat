@@ -58,7 +58,7 @@ export default function InstallAppButton() {
         className="btn btn-sm btn-snapcat rounded-pill px-2 px-sm-3 py-1 fw-semibold d-flex align-items-center justify-content-center gap-1 text-nowrap"
         style={{ fontSize: '0.75rem', minWidth: '32px', height: '32px' }}
       >
-        <i className="bi bi-download"></i>
+        <i className="bi bi-download">&nbsp;install</i>
         <span className="d-none d-sm-inline">Install App</span>
       </button>
 
