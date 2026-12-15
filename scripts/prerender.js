@@ -335,6 +335,14 @@ const ROUTES = [
   h1: 'Visual Cryptography Two-Share Secret Splitter — Naor–Shamir Scheme',
   body: 'Encrypt a secret image, QR code, or confidential note into two seemingly random black-and-white noise shares directly in your browser. Neither share reveals any information alone; stacking Share A and Share B on screen or on printed transparencies reveals the hidden secret.',
 },
+{
+  slug: 'ultra-hdr-glow',
+  title: 'Ultra HDR "Glow" Gain-Map Studio & HDR Stripper (ISO 21496-1) — SnapCat',
+  description:
+    'Paint custom HDR glow onto ordinary SDR photos using a WebGPU extended-range canvas and export genuine ISO 21496-1 + Ultra HDR JPEGs locally—or strip blinding HDR gain maps to clean SDR.',
+  h1: 'Ultra HDR "Glow" Gain-Map Studio — Paint Selective HDR Highlights',
+  body: 'Paint selective HDR luminance gain maps onto ordinary SDR photos directly in your browser using WebGPU extended-range rendering and export dual-standard ISO 21496-1 and Ultra HDR JPEGs, or strip gain maps from bright HDR photos.',
+},
 ];
 
 function escapeHtml(str) {

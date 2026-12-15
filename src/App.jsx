@@ -45,6 +45,7 @@ const ImageToSvgTool = React.lazy(() => import('./tools/ImageToSvgTool'));
 const MockupPlacerTool = React.lazy(() => import('./tools/MockupPlacerTool'));
 const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
 const VisualCryptoTool = React.lazy(() => import('./tools/VisualCryptoTool'));
+const UltraHdrGlowTool = React.lazy(() => import('./tools/UltraHdrGlowTool'));
 
 const TOOL_CARDS = [
   {
@@ -268,6 +269,14 @@ const TOOL_CARDS = [
     icon: 'bi-shield-lock-fill',
     badge: 'New',
     seoTitle: 'Visual Cryptography Two-Share Secret Image Splitter Online Free (Naor–Shamir)',
+  },
+  {
+    id: TABS.ULTRA_HDR_GLOW,
+    title: 'Ultra HDR "Glow" Studio',
+    desc: 'Paint custom HDR brightness onto SDR photos on a WebGPU canvas & export ISO 21496-1 Ultra HDR JPEGs—or strip blinding HDR.',
+    icon: 'bi-brightness-high-fill',
+    badge: 'New',
+    seoTitle: 'Ultra HDR Gain-Map Glow Editor & HDR-to-SDR Stripper Online Free (ISO 21496-1)',
   },
 ];
 
@@ -625,6 +634,7 @@ export default function App() {
                 {activeTab === TABS.MOCKUP_PLACER && <MockupPlacerTool />}
                 {activeTab === TABS.PHOTO_ORIGAMI && <PhotoOrigamiTool />}
                 {activeTab === TABS.VISUAL_CRYPTO && <VisualCryptoTool />}
+                {activeTab === TABS.ULTRA_HDR_GLOW && <UltraHdrGlowTool />}
               </Suspense>
             </div>
 

@@ -209,5 +209,10 @@
   <loc>https://www.snapcat.in/visual-crypto</loc>
   <changefreq>weekly</changefreq>
   <priority>0.85</priority>
+</url>
+<url>
+  <loc>https://www.snapcat.in/ultra-hdr-glow</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
 </url>  
 </urlset>

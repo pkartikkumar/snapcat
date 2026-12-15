@@ -27,6 +27,7 @@ export const TABS = {
   MOCKUP_PLACER: 'mockup-placer',
   PHOTO_ORIGAMI: 'photo-to-origami',
   VISUAL_CRYPTO: 'visual-crypto',
+  ULTRA_HDR_GLOW: 'ultra-hdr-glow',
 
 
 
