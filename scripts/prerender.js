@@ -319,6 +319,14 @@ const ROUTES = [
   h1: 'Artwork & Logo Mockup Placement Studio — Perspective Warp & Fabric Blending',
   body: 'Place transparent PNG or SVG logos and artwork onto t-shirts, mugs, tote bags, and packaging boxes directly in your browser using 4-corner perspective mesh warping, cloth crease displacement, and realistic fabric shadow blending.',
 },
+{
+  slug: 'photo-to-origami',
+  title: 'Printable 8-Page Mini-Zine & 3D Photo Cube PDF Generator (A4) — SnapCat',
+  description:
+    'Convert 6 to 8 photos into an auto-rotated, print-ready A4 PDF 8-page mini-zine (1 center cut, no glue) or foldable 3D 6-sided photo cube locally in your browser.',
+  h1: '8-Page Mini-Zine & 3D Photo Cube Printable PDF Generator',
+  body: 'Turn 6 to 8 photos into a print-ready A4 PDF 8-page mini-zine or foldable 3D 6-sided photo cube directly in your browser with automatic upside-down page imposition, fold creases, and cut guides.',
+},
 ];
 
 function escapeHtml(str) {

@@ -43,6 +43,7 @@ const ProductColorVariantsTool = React.lazy(() => import('./tools/ProductColorVa
 const StencilMakerTool = React.lazy(() => import('./tools/StencilMakerTool'));
 const ImageToSvgTool = React.lazy(() => import('./tools/ImageToSvgTool'));
 const MockupPlacerTool = React.lazy(() => import('./tools/MockupPlacerTool'));
+const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
 
 const TOOL_CARDS = [
   {
@@ -250,7 +251,15 @@ const TOOL_CARDS = [
     icon: 'bi-layers-half',
     badge: 'New',
     seoTitle: 'Free T-Shirt, Mug & Product Mockup Generator Online — Perspective Warp & Fabric Blending',
-  },    
+  },  
+  {
+    id: TABS.PHOTO_ORIGAMI,
+    title: '8-Page Zine & 3D Cube Maker',
+    desc: 'Turn 6–8 photos into an auto-rotated printable A4 PDF mini-zine or foldable 3D photo cube locally.',
+    icon: 'bi-book-half',
+    badge: 'New',
+    seoTitle: 'Printable 8-Page Mini-Zine & 3D Photo Cube Generator Online Free (A4 PDF)',
+  },  
 ];
 
 const ALL_ROUTE_META = [
@@ -605,6 +614,7 @@ export default function App() {
                 {activeTab === TABS.STENCIL_MAKER && <StencilMakerTool />}
                 {activeTab === TABS.IMAGE_TO_SVG && <ImageToSvgTool />}
                 {activeTab === TABS.MOCKUP_PLACER && <MockupPlacerTool />}
+                {activeTab === TABS.PHOTO_ORIGAMI && <PhotoOrigamiTool />}
               </Suspense>
             </div>
 

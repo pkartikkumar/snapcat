@@ -25,6 +25,7 @@ export const TABS = {
   STENCIL_MAKER: 'stencil-maker',
   IMAGE_TO_SVG: 'image-to-svg',
   MOCKUP_PLACER: 'mockup-placer',
+  PHOTO_ORIGAMI: 'photo-to-origami',
 
 
 
