@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { TABS } from './constants/toolConfig';
 import { PDFMAN_TOOLS } from './constants/pdfmanTools';
+import GlobalFileDropAndPaste from './components/GlobalFileDropAndPaste';
 
 const ConvertTool = React.lazy(() => import('./tools/ConvertTool'));
 const TransparentTool = React.lazy(() => import('./tools/TransparentTool'));
@@ -47,9 +48,19 @@ const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
 const VisualCryptoTool = React.lazy(() => import('./tools/VisualCryptoTool'));
 const UltraHdrGlowTool = React.lazy(() => import('./tools/UltraHdrGlowTool'));
 
+const IMAGE_CATEGORIES = [
+  'All',
+  'Optimize & Edit',
+  'AI & HDR Studio',
+  'E-Commerce & Print',
+  'Convert & Vector',
+  'Privacy & Utilities',
+];
+
 const TOOL_CARDS = [
   {
     id: TABS.COMPRESS,
+    category: 'Optimize & Edit',
     title: 'Compress IMAGE',
     desc: 'Compress JPG, PNG, SVG or WebP with best quality and file size down to 5 KB.',
     icon: 'bi-file-earmark-zip-fill',
@@ -59,6 +70,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.PDFMAN,
+    category: 'Convert & Vector',
     title: 'PDFMan Tools',
     desc: 'Merge, split, compress, and convert PDF to Word, Excel, PPT, Text & Images in-browser.',
     icon: 'bi-file-earmark-pdf-fill',
@@ -68,6 +80,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.UPSCALE,
+    category: 'AI & HDR Studio',
     title: 'AI Upscale 4×',
     desc: 'Enhance low-resolution photos and blurry scans up to 4× HD locally via WebAssembly AI.',
     icon: 'bi-stars',
@@ -77,6 +90,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.MAGIC_ERASER,
+    category: 'AI & HDR Studio',
     title: 'Magic Eraser',
     desc: 'Brush over unwanted objects, blemishes, or text to erase them seamlessly with local AI.',
     icon: 'bi-magic',
@@ -86,6 +100,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.TRANSPARENT,
+    category: 'AI & HDR Studio',
     title: 'Transparent PNG',
     desc: 'Remove backgrounds with AI cutout, color keyer, and studio backdrops.',
     icon: 'bi-eraser-fill',
@@ -95,6 +110,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.RESIZE,
+    category: 'Optimize & Edit',
     title: 'Resize IMAGE',
     desc: 'Define new pixel dimensions or scale by percentage in bulk.',
     icon: 'bi-arrows-angle-expand',
@@ -103,6 +119,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.CONVERT,
+    category: 'Convert & Vector',
     title: 'Convert Format',
     desc: 'Convert any image to WebP, PNG, or JPG in bulk with custom quality.',
     icon: 'bi-arrow-repeat',
@@ -111,6 +128,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.PDF,
+    category: 'Convert & Vector',
     title: 'Images to PDF',
     desc: 'Combine multiple photos into a clean, printable A4 PDF document.',
     icon: 'bi-file-earmark-pdf-fill',
@@ -119,6 +137,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.EDITOR,
+    category: 'Optimize & Edit',
     title: 'Crop & Edit',
     desc: 'Crop, rotate, and adjust aspect ratios for social media and documents.',
     icon: 'bi-crop',
@@ -127,6 +146,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.HTML_TO_IMAGE,
+    category: 'Convert & Vector',
     title: 'HTML to IMAGE',
     desc: 'Convert any web page URL or raw HTML/CSS into a high-DPI JPG or PNG.',
     icon: 'bi-globe2',
@@ -136,6 +156,7 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.WATERMARK,
+    category: 'Optimize & Edit',
     title: 'Watermark IMAGE',
     desc: 'Stamp an image or text over your photos in seconds. Choose typography, transparency and position.',
     icon: 'bi-shield-shaded',
@@ -144,138 +165,172 @@ const TOOL_CARDS = [
   },
   {
     id: TABS.PASSPORT_PHOTO,
+    category: 'Optimize & Edit',
     title: 'Passport & Exam Photo',
     desc: 'Crop to Indian Passport (35×45mm), UPSC/SSC, IBPS, or US Visa sizes, compress to 20KB–50KB, and export a 4×6" print sheet.',
     icon: 'bi-person-bounding-box',
     badge: 'New',
+    iconColor: '#0ea5e9',
     seoTitle: 'Passport Size Photo Maker & Exam Form Resizer Online Free (20KB–50KB)',
   },
   {
     id: TABS.BLUR_IMAGE,
+    category: 'Optimize & Edit',
     title: 'Blur & Redact Image',
     desc: 'Blur faces, pixelate numbers, or blackout sensitive info on photos & screenshots locally.',
     icon: 'bi-eye-slash-fill',
     badge: 'New',
+    iconColor: '#6366f1',
     seoTitle: 'Blur Face & Censor Sensitive Info in Image Online Free',
   },
   {
     id: TABS.IMAGE_TO_TEXT,
+    category: 'Convert & Vector',
     title: 'Image to Text (OCR)',
     desc: 'Extract editable text from screenshots & scanned notes in 100+ languages (English, Hindi, Marathi, Telugu, Tamil & more).',
     icon: 'bi-file-text-fill',
     badge: 'New',
+    iconColor: '#14b8a6',
     seoTitle: 'Image to Text Converter (OCR) Online Free — 100+ Languages',
   },
   {
     id: TABS.REMOVE_EXIF,
+    category: 'Privacy & Utilities',
     title: 'Remove EXIF & GPS Data',
     desc: 'Inspect hidden GPS coordinates, camera model & timestamps, and strip all metadata locally.',
     icon: 'bi-shield-check',
     badge: 'New',
+    iconColor: '#22c55e',
     seoTitle: 'Remove EXIF & GPS Metadata from Photos Online Free — EXIF Viewer',
   },
   {
     id: TABS.COLOR_PICKER,
+    category: 'Privacy & Utilities',
     title: 'Color Picker & Palette',
     desc: 'Pick exact HEX, RGB & HSL colors from any photo and extract dominant palettes locally.',
     icon: 'bi-eyedropper',
     badge: 'New',
+    iconColor: '#ec4899',
     seoTitle: 'Image Color Picker & Palette Extractor Online Free — HEX, RGB & HSL',
   },
   {
     id: TABS.COLLAGE_MAKER,
+    category: 'Optimize & Edit',
     title: 'Photo Collage Maker',
     desc: 'Combine 2 to 9 photos into Before & After splits, 2×2 grids, or 3×3 layouts locally.',
     icon: 'bi-grid-1x2-fill',
     badge: 'New',
+    iconColor: '#f59e0b',
     seoTitle: 'Free Online Photo Collage & Grid Maker — No Watermark, No Upload',
   },
   {
     id: TABS.QR_CODE,
+    category: 'Privacy & Utilities',
     title: 'QR Code Maker & Scanner',
     desc: 'Generate custom QR codes (URL, UPI payment, Wi-Fi, Text) with logo & scan QR images locally.',
     icon: 'bi-qr-code',
     badge: 'New',
+    iconColor: '#8b5cf6',
     seoTitle: 'Free QR Code Generator & Scanner Online — UPI, Wi-Fi, URL & Logo (PNG/SVG)',
   },
   {
-  id: TABS.IMAGE_TO_BASE64,
-  title: 'Image to Base64 & Decoder',
-  desc: 'Convert images to Base64 / Data URI strings (HTML & CSS) or decode Base64 back to images.',
-  icon: 'bi-code-square',
-  badge: 'New',
-  seoTitle: 'Image to Base64 & Data URI Converter / Decoder Online Free',
-},
-{
+    id: TABS.IMAGE_TO_BASE64,
+    category: 'Convert & Vector',
+    title: 'Image to Base64 & Decoder',
+    desc: 'Convert images to Base64 / Data URI strings (HTML & CSS) or decode Base64 back to images.',
+    icon: 'bi-code-square',
+    badge: 'New',
+    iconColor: '#3b82f6',
+    seoTitle: 'Image to Base64 & Data URI Converter / Decoder Online Free',
+  },
+  {
     id: TABS.STICKER_MAKER,
+    category: 'E-Commerce & Print',
     title: 'Batch Die-Cut Sticker Maker',
     desc: 'Drop 5–10 photos, strip backgrounds locally, add white die-cut outlines & export a 512×512 WebP WhatsApp/Telegram ZIP pack.',
     icon: 'bi-emoji-smile-fill',
     badge: 'New',
+    iconColor: '#f97316',
     seoTitle: 'Batch WhatsApp & Telegram Die-Cut Sticker Pack Maker Online Free (512×512 WebP)',
   },
-{
+  {
     id: TABS.MARKETPLACE_FIXER,
+    category: 'E-Commerce & Print',
     title: 'Amazon & Flipkart Photo Fixer',
     desc: 'Batch-apply pure #FFFFFF background, 85% product framing, 2000×2000 px sizing & sRGB output locally.',
     icon: 'bi-shop-window',
     badge: 'New',
+    iconColor: '#10b981',
     seoTitle: 'Amazon, Flipkart & Meesho Product Photo Compliance Auto-Fixer (2000×2000 #FFFFFF)',
   },
-{
+  {
     id: TABS.PRODUCT_VARIANTS,
+    category: 'E-Commerce & Print',
     title: 'Product Color-Variant Maker',
     desc: 'Mask a t-shirt, mug, or phone case once and batch-export 10+ realistic color variants in a ZIP.',
     icon: 'bi-palette2',
     badge: 'New',
+    iconColor: '#a855f7',
     seoTitle: 'Batch Product Color Variant Generator Online Free — Recolor T-Shirts, Mugs & Mockups',
   },
   {
     id: TABS.STENCIL_MAKER,
+    category: 'E-Commerce & Print',
     title: 'Thermal Stencil Line Extractor',
     desc: 'Convert any photo into crisp line-thinned outlines for tattoo stencils, woodburning, or coloring sheets.',
     icon: 'bi-vector-pen',
     badge: 'New',
+    iconColor: '#64748b',
     seoTitle: 'Photo to Stencil & Line Art Converter Online Free — Tattoo Transfer & Coloring Pages',
   },
   {
     id: TABS.IMAGE_TO_SVG,
+    category: 'Convert & Vector',
     title: 'Bitmap to SVG Vector Tracer',
     desc: 'Trace stencils, logos, signatures & black-and-white line art into infinitely scalable SVG paths & JSX locally.',
     icon: 'bi-bezier2',
     badge: 'New',
+    iconColor: '#06b6d4',
     seoTitle: 'PNG & JPG to SVG Vector Tracer Online Free — Convert Stencils & Logos to Scalable Vector',
   },
   {
     id: TABS.MOCKUP_PLACER,
+    category: 'E-Commerce & Print',
     title: 'Artwork & Logo Mockup Studio',
     desc: 'Place transparent logos onto t-shirts, mugs & boxes with 4-corner perspective warp and fabric shadow blending.',
     icon: 'bi-layers-half',
     badge: 'New',
+    iconColor: '#f43f5e',
     seoTitle: 'Free T-Shirt, Mug & Product Mockup Generator Online — Perspective Warp & Fabric Blending',
-  },  
+  },
   {
     id: TABS.PHOTO_ORIGAMI,
+    category: 'E-Commerce & Print',
     title: '8-Page Zine & 3D Cube Maker',
     desc: 'Turn 6–8 photos into an auto-rotated printable A4 PDF mini-zine or foldable 3D photo cube locally.',
     icon: 'bi-book-half',
     badge: 'New',
+    iconColor: '#f59e0b',
     seoTitle: 'Printable 8-Page Mini-Zine & 3D Photo Cube Generator Online Free (A4 PDF)',
-  },  
+  },
   {
     id: TABS.VISUAL_CRYPTO,
+    category: 'Privacy & Utilities',
     title: 'Visual Cryptography Splitter',
     desc: 'Split a secret image, QR code, or note into 2 random noise PNGs—overlay them on screen or print to reveal.',
     icon: 'bi-shield-lock-fill',
     badge: 'New',
+    iconColor: '#0ea5e9',
     seoTitle: 'Visual Cryptography Two-Share Secret Image Splitter Online Free (Naor–Shamir)',
   },
   {
     id: TABS.ULTRA_HDR_GLOW,
+    category: 'AI & HDR Studio',
     title: 'Ultra HDR "Glow" Studio',
     desc: 'Paint custom HDR brightness onto SDR photos on a WebGPU canvas & export ISO 21496-1 Ultra HDR JPEGs—or strip blinding HDR.',
     icon: 'bi-brightness-high-fill',
     badge: 'New',
+    iconColor: '#f97316',
     seoTitle: 'Ultra HDR Gain-Map Glow Editor & HDR-to-SDR Stripper Online Free (ISO 21496-1)',
   },
 ];
@@ -309,6 +364,7 @@ const setMetaProperty = (prop, value) => {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(getTabFromLocation);
+  const [imageCategory, setImageCategory] = useState('All');
   const [switchOpen, setSwitchOpen] = useState(false);
   const switchDropdownRef = useRef(null);
 
@@ -327,6 +383,9 @@ export default function App() {
     const targetPath = tabId ? `/${tabId}` : '/';
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState({}, '', targetPath);
+    }
+    if (!tabId) {
+      setImageCategory('All');
     }
     setActiveTab(tabId);
     setSwitchOpen(false);
@@ -396,6 +455,34 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const handleClipboardButtonClick = async () => {
+    try {
+      const items = await navigator.clipboard.read();
+      const files = [];
+      for (const item of items) {
+        const imgType = item.types.find((t) => t.startsWith('image/'));
+        if (imgType) {
+          const blob = await item.getType(imgType);
+          const ext = imgType.split('/')[1] || 'png';
+          files.push(new File([blob], `clipboard-${Date.now()}.${ext}`, { type: imgType }));
+        }
+      }
+      if (files.length > 0) {
+        const dt = new DataTransfer();
+        files.forEach((f) => dt.items.add(f));
+        const input = document.querySelector('main input[type="file"]');
+        if (input) {
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      } else {
+        alert('No image found in clipboard. Copy an image or take a screenshot first.');
+      }
+    } catch {
+      alert('Press Ctrl+V (or Cmd+V on Mac) anywhere on the page to paste your copied image.');
+    }
+  };
+
   const isPdfManTool =
     activeTab !== null &&
     activeTab !== TABS.PDF &&
@@ -403,9 +490,13 @@ export default function App() {
 
   const activeToolMeta = ALL_ROUTE_META.find((t) => t.id === activeTab);
   const switcherList = isPdfManTool ? PDFMAN_TOOLS.filter((t) => t.ready) : TOOL_CARDS;
+  const filteredToolCards = TOOL_CARDS.filter(
+    (tool) => imageCategory === 'All' || tool.category === imageCategory
+  );
 
   return (
     <div className="d-flex flex-column min-vh-100">
+      <GlobalFileDropAndPaste activeTab={activeTab} />
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -419,17 +510,42 @@ export default function App() {
       <main className="container my-4 my-md-5 flex-grow-1" style={{ maxWidth: '1050px' }}>
         {activeTab === null ? (
           <>
-            <div className="text-center mb-5">
+            <div className="text-center mb-4">
               <h1 className="fw-bolder mb-2 text-body display-6">
                 Every tool you need to work with images in <span style={{ color: 'var(--primary-orange)' }}>one place</span>
               </h1>
-              <p className="text-secondary mx-auto" style={{ maxWidth: '680px' }}>
+              <p className="text-secondary mx-auto mb-4" style={{ maxWidth: '680px' }}>
                 Every tool 100% free, private, and running directly in your browser. Zero file uploads, zero server tracking.
               </p>
+
+              {/* Category Filter Pills (Matches PDFMan Hub) */}
+              <div className="d-flex flex-wrap justify-content-center gap-2">
+                {IMAGE_CATEGORIES.map((cat) => {
+                  const isSelected = imageCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setImageCategory(cat)}
+                      className={`btn btn-sm rounded-pill px-3 py-1.5 fw-semibold ${
+                        isSelected
+                          ? 'btn-snapcat text-white shadow-sm'
+                          : 'btn-outline-secondary bg-body text-body'
+                      }`}
+                      style={{
+                        fontSize: '0.82rem',
+                        borderColor: isSelected ? 'var(--primary-orange)' : 'var(--bs-border-color)',
+                      }}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="row g-4">
-              {TOOL_CARDS.map((tool) => (
+              {filteredToolCards.map((tool) => (
                 <div key={tool.id} className="col-12 col-sm-6 col-lg-4">
                   <a
                     href={`/${tool.id}`}
@@ -462,8 +578,8 @@ export default function App() {
                       style={{
                         width: '56px',
                         height: '56px',
-                        backgroundColor: `${tool.iconColor}15`,
-                        color: tool.iconColor,
+                        backgroundColor: `${tool.iconColor || '#f97316'}15`,
+                        color: tool.iconColor || '#f97316',
                       }}
                     >
                       <i className={`bi ${tool.icon} fs-3`}></i>
@@ -539,49 +655,61 @@ export default function App() {
                 <span>{isPdfManTool ? 'All PDFMan Tools' : 'All Image Tools'}</span>
               </a>
 
-              <div className="position-relative" ref={switchDropdownRef}>
+              <div className="d-flex align-items-center gap-2">
                 <button
-                  className="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-1.5"
                   type="button"
-                  onClick={() => setSwitchOpen((prev) => !prev)}
+                  onClick={handleClipboardButtonClick}
+                  className="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-1.5"
+                  title="Paste image from clipboard (Ctrl+V)"
                 >
-                  <i className={`bi ${activeToolMeta?.icon}`} style={{ color: activeToolMeta?.iconColor }}></i>
-                  <span>Switch Tool</span>
-                  <i className={`bi bi-chevron-${switchOpen ? 'up' : 'down'} small ms-1`}></i>
+                  <i className="bi bi-clipboard-plus"></i>
+                  <span>Paste</span>
                 </button>
 
-                {switchOpen && (
-                  <ul
-                    className="dropdown-menu show shadow border rounded-3 py-2 position-absolute end-0 mt-2"
-                    style={{
-                      zIndex: 1050,
-                      minWidth: '220px',
-                      backgroundColor: 'var(--app-surface)',
-                      borderColor: 'var(--app-border)',
-                    }}
+                <div className="position-relative" ref={switchDropdownRef}>
+                  <button
+                    className="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-1.5"
+                    type="button"
+                    onClick={() => setSwitchOpen((prev) => !prev)}
                   >
-                    {switcherList.map((tool) => (
-                      <li key={tool.id}>
-                        <a
-                          href={`/${tool.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigateToTab(tool.id);
-                          }}
-                          className={`dropdown-item d-flex align-items-center gap-2 small px-3 py-2 ${
-                            activeTab === tool.id ? 'active btn-snapcat' : 'text-body'
-                          }`}
-                        >
-                          <i
-                            className={`bi ${tool.icon}`}
-                            style={{ color: activeTab === tool.id ? '#ffffff' : tool.iconColor, width: '18px' }}
-                          ></i>
-                          <span>{tool.title}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                    <i className={`bi ${activeToolMeta?.icon}`} style={{ color: activeToolMeta?.iconColor }}></i>
+                    <span>Switch Tool</span>
+                    <i className={`bi bi-chevron-${switchOpen ? 'up' : 'down'} small ms-1`}></i>
+                  </button>
+
+                  {switchOpen && (
+                    <ul
+                      className="dropdown-menu show shadow border rounded-3 py-2 position-absolute end-0 mt-2"
+                      style={{
+                        zIndex: 1050,
+                        minWidth: '220px',
+                        backgroundColor: 'var(--app-surface)',
+                        borderColor: 'var(--app-border)',
+                      }}
+                    >
+                      {switcherList.map((tool) => (
+                        <li key={tool.id}>
+                          <a
+                            href={`/${tool.id}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              navigateToTab(tool.id);
+                            }}
+                            className={`dropdown-item d-flex align-items-center gap-2 small px-3 py-2 ${
+                              activeTab === tool.id ? 'active btn-snapcat' : 'text-body'
+                            }`}
+                          >
+                            <i
+                              className={`bi ${tool.icon}`}
+                              style={{ color: activeTab === tool.id ? '#ffffff' : tool.iconColor, width: '18px' }}
+                            ></i>
+                            <span>{tool.title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             </div>
 
