@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import brandLogoDark from '../assets/image/brand_logo_dark.png';
 import brandLogoLight from '../assets/image/brand_logo_light.png';
 import { TABS } from '../constants/toolConfig';
+import InstallAppButton from './InstallAppButton';
 
 export default function Navbar({
   theme,
@@ -188,6 +189,7 @@ export default function Navbar({
 
         {/* Right Actions */}
         <div className="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+          <InstallAppButton />
           <div className="d-none d-xl-flex align-items-center gap-2 badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
             <i className="bi bi-shield-lock-fill"></i>
             <span className="fw-medium">100% In-Browser • 0 Bytes Uploaded</span>
