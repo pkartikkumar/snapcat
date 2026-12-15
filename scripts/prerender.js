@@ -327,6 +327,14 @@ const ROUTES = [
   h1: '8-Page Mini-Zine & 3D Photo Cube Printable PDF Generator',
   body: 'Turn 6 to 8 photos into a print-ready A4 PDF 8-page mini-zine or foldable 3D 6-sided photo cube directly in your browser with automatic upside-down page imposition, fold creases, and cut guides.',
 },
+{
+  slug: 'visual-crypto',
+  title: 'Visual Cryptography Two-Share Secret Image Splitter Online Free — SnapCat',
+  description:
+    'Split any secret image, QR code, or confidential note into two random-looking noise shares (Share A & Share B) locally in your browser using Naor–Shamir visual cryptography, with live overlay alignment.',
+  h1: 'Visual Cryptography Two-Share Secret Splitter — Naor–Shamir Scheme',
+  body: 'Encrypt a secret image, QR code, or confidential note into two seemingly random black-and-white noise shares directly in your browser. Neither share reveals any information alone; stacking Share A and Share B on screen or on printed transparencies reveals the hidden secret.',
+},
 ];
 
 function escapeHtml(str) {

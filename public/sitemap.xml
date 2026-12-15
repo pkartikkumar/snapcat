@@ -204,5 +204,10 @@
   <loc>https://www.snapcat.in/photo-to-origami</loc>
   <changefreq>weekly</changefreq>
   <priority>0.85</priority>
+</url>
+<url>
+  <loc>https://www.snapcat.in/visual-crypto</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.85</priority>
 </url>  
 </urlset>

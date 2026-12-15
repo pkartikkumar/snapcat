@@ -44,6 +44,7 @@ const StencilMakerTool = React.lazy(() => import('./tools/StencilMakerTool'));
 const ImageToSvgTool = React.lazy(() => import('./tools/ImageToSvgTool'));
 const MockupPlacerTool = React.lazy(() => import('./tools/MockupPlacerTool'));
 const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
+const VisualCryptoTool = React.lazy(() => import('./tools/VisualCryptoTool'));
 
 const TOOL_CARDS = [
   {
@@ -260,6 +261,14 @@ const TOOL_CARDS = [
     badge: 'New',
     seoTitle: 'Printable 8-Page Mini-Zine & 3D Photo Cube Generator Online Free (A4 PDF)',
   },  
+  {
+    id: TABS.VISUAL_CRYPTO,
+    title: 'Visual Cryptography Splitter',
+    desc: 'Split a secret image, QR code, or note into 2 random noise PNGs—overlay them on screen or print to reveal.',
+    icon: 'bi-shield-lock-fill',
+    badge: 'New',
+    seoTitle: 'Visual Cryptography Two-Share Secret Image Splitter Online Free (Naor–Shamir)',
+  },
 ];
 
 const ALL_ROUTE_META = [
@@ -615,6 +624,7 @@ export default function App() {
                 {activeTab === TABS.IMAGE_TO_SVG && <ImageToSvgTool />}
                 {activeTab === TABS.MOCKUP_PLACER && <MockupPlacerTool />}
                 {activeTab === TABS.PHOTO_ORIGAMI && <PhotoOrigamiTool />}
+                {activeTab === TABS.VISUAL_CRYPTO && <VisualCryptoTool />}
               </Suspense>
             </div>
 
