@@ -58,9 +58,9 @@ export default function Navbar({
               src={theme === 'dark' ? brandLogoDark : brandLogoLight}
               alt="SnapCat Logo"
               className="img-fluid"
-              style={{ height: '28px' }}
+              style={{ height: '28px', width: '28px', objectFit: 'contain' }}
             />
-            <span className="fs-5 fs-md-4 text-body">
+            <span className="fs-5 fs-md-4 text-body d-none d-sm-inline">
               Snap<span style={{ color: 'var(--primary-orange)' }}>Cat</span>
             </span>
           </a>
@@ -78,7 +78,9 @@ export default function Navbar({
               }`}
               style={{ fontSize: '0.74rem' }}
             >
-              <i className="bi bi-images me-1 d-none d-sm-inline"></i>Image Tools
+              <i className="bi bi-images me-1 d-none d-sm-inline"></i>
+              <span className="d-none d-sm-inline">Image Tools</span>
+              <span className="d-inline d-sm-none">Images</span>
             </a>
 
             <a
@@ -202,12 +204,12 @@ export default function Navbar({
             className="btn btn-outline-secondary border-0 rounded-circle d-flex align-items-center justify-content-center p-1 p-sm-2 flex-shrink-0"
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
             aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
-            style={{ width: '36px', height: '36px' }}
+            style={{ width: '34px', height: '34px' }}
           >
             {theme === 'dark' ? (
-              <i className="bi bi-sun-fill text-warning fs-5"></i>
+              <i className="bi bi-sun-fill text-warning fs-6 fs-sm-5"></i>
             ) : (
-              <i className="bi bi-moon-stars-fill text-secondary fs-5"></i>
+              <i className="bi bi-moon-stars-fill text-secondary fs-6 fs-sm-5"></i>
             )}
           </button>
         </div>

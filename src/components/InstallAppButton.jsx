@@ -6,7 +6,6 @@ export default function InstallAppButton() {
   const [showIosHint, setShowIosHint] = useState(false);
 
   useEffect(() => {
-    // Check if already running as an installed standalone app
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
       setIsInstalled(true);
       return;
@@ -47,18 +46,20 @@ export default function InstallAppButton() {
     }
   };
 
-  // Only show button when browser supports install prompt or user is on iOS Safari
   if (!deferredPrompt && !isIos) return null;
 
   return (
-    <div className="position-relative d-inline-block">
+    <div className="position-relative d-inline-block flex-shrink-0">
       <button
         type="button"
         onClick={handleInstallClick}
-        className="btn btn-sm btn-snapcat rounded-pill px-3 fw-semibold d-flex align-items-center gap-1"
+        title="Install SnapCat App"
+        aria-label="Install SnapCat App"
+        className="btn btn-sm btn-snapcat rounded-pill px-2 px-sm-3 py-1 fw-semibold d-flex align-items-center justify-content-center gap-1 text-nowrap"
+        style={{ fontSize: '0.75rem', minWidth: '32px', height: '32px' }}
       >
-        <i className="bi bi-phone-fill"></i>
-        <span>Install App</span>
+        <i className="bi bi-download"></i>
+        <span className="d-none d-sm-inline">Install App</span>
       </button>
 
       {showIosHint && (
