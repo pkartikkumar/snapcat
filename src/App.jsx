@@ -682,12 +682,12 @@ export default function App() {
                       className="dropdown-menu show shadow border rounded-3 py-2 position-absolute end-0 mt-2"
                       style={{
                         zIndex: 1050,
-                        minWidth: '220px',
+                        minWidth: '230px',
                         backgroundColor: 'var(--app-surface)',
                         borderColor: 'var(--app-border)',
                       }}
                     >
-                      {switcherList.map((tool) => (
+                      {switcherList.slice(0, 10).map((tool) => (
                         <li key={tool.id}>
                           <a
                             href={`/${tool.id}`}
@@ -696,7 +696,11 @@ export default function App() {
                               navigateToTab(tool.id);
                             }}
                             className={`dropdown-item d-flex align-items-center gap-2 small px-3 py-2 ${
-                              activeTab === tool.id ? 'active btn-snapcat' : 'text-body'
+                              activeTab === tool.id
+                                ? isPdfManTool
+                                  ? 'active bg-danger text-white'
+                                  : 'active btn-snapcat'
+                                : 'text-body'
                             }`}
                           >
                             <i
@@ -707,6 +711,21 @@ export default function App() {
                           </a>
                         </li>
                       ))}
+
+                      <li className="border-top mt-1 pt-1">
+                        <a
+                          href={isPdfManTool ? `/${TABS.PDFMAN}` : '/'}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateToTab(isPdfManTool ? TABS.PDFMAN : null);
+                          }}
+                          className="dropdown-item d-flex align-items-center justify-content-center gap-2 small fw-semibold px-3 py-2"
+                          style={{ color: isPdfManTool ? '#ef4444' : 'var(--primary-orange)' }}
+                        >
+                          <i className="bi bi-grid-fill"></i>
+                          <span>{isPdfManTool ? 'Show All PDFMan Tools' : 'Show All Image Tools'}</span>
+                        </a>
+                      </li>
                     </ul>
                   )}
                 </div>

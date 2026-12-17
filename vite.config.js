@@ -37,11 +37,39 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        // Cache JS, CSS, HTML, fonts, and WASM models for offline use
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,wasm}'],
-        maximumFileSizeToCacheInBytes: 35 * 1024 * 1024, // Allows caching @imgly/background-removal WASM
+     workbox: {
+  globPatterns: ['**/*.{js,css,html,ico,png,svg,wasm,woff2}'],
+  maximumFileSizeToCacheInBytes: 35 * 1024 * 1024,
+  navigateFallback: '/index.html',
+  runtimeCaching: [
+    {
+      // Cache CDN stylesheets, icons, and fonts (Bootstrap Icons, Google Fonts)
+      urlPattern: /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/i,
+      handler: 'CacheFirst',
+      options: {
+        cacheName: 'cdn-assets-cache',
+        expiration: {
+          maxEntries: 60,
+          maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+        },
+        cacheableResponse: { statuses: [0, 200] },
       },
+    },
+    {
+      // Cache on-demand AI & OCR models (Tesseract, @imgly, ONNX/WASM weights) after first run
+      urlPattern: /\.(wasm|onnx|traineddata|traineddata\.gz|bin)$/i,
+      handler: 'CacheFirst',
+      options: {
+        cacheName: 'ai-models-cache',
+        expiration: {
+          maxEntries: 30,
+          maxAgeSeconds: 60 * 60 * 24 * 60, // 60 days
+        },
+        cacheableResponse: { statuses: [0, 200] },
+      },
+    },
+  ],
+},
     }),
   ],
 });
