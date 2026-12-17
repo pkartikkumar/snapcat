@@ -17,7 +17,7 @@ function fileMatchesAccept(file, acceptAttr) {
       return fileName.endsWith(rule);
     }
     if (rule.endsWith('/*')) {
-      const baseMime = rule.slice(0, -1); // e.g., "image/"
+      const baseMime = rule.slice(0, -1);
       return fileType.startsWith(baseMime);
     }
     return fileType === rule;
@@ -25,7 +25,7 @@ function fileMatchesAccept(file, acceptAttr) {
 }
 
 // Find the primary active file input inside <main> and dispatch a synthetic change event
-function injectFilesIntoActiveTool(incomingFiles) {
+export function injectFilesIntoActiveTool(incomingFiles) {
   if (!incomingFiles || incomingFiles.length === 0) return { ok: false, reason: 'no-files' };
 
   const container = document.querySelector('main') || document.body;
@@ -37,7 +37,6 @@ function injectFilesIntoActiveTool(incomingFiles) {
     return { ok: false, reason: 'no-input' };
   }
 
-  // Prefer a file input that matches the incoming file MIME/extension
   let targetInput =
     inputs.find((inp) =>
       incomingFiles.some((f) => fileMatchesAccept(f, inp.getAttribute('accept')))
@@ -58,14 +57,58 @@ function injectFilesIntoActiveTool(incomingFiles) {
   validFiles.forEach((f) => dt.items.add(f));
   targetInput.files = dt.files;
 
-  // Trigger React's onChange listener
   targetInput.dispatchEvent(new Event('change', { bubbles: true }));
   return { ok: true, count: validFiles.length };
 }
 
+// Waits for a lazy-loaded tool's <input type="file"> to appear, then injects files automatically
+export function injectFilesWhenReady(incomingFiles, { timeoutMs = 8000 } = {}) {
+  return new Promise((resolve) => {
+    const firstTry = injectFilesIntoActiveTool(incomingFiles);
+    if (firstTry.ok || firstTry.reason === 'wrong-type') {
+      resolve(firstTry);
+      return;
+    }
+
+    let settled = false;
+    const targetNode = document.querySelector('main') || document.body;
+
+    const cleanup = (observer, timer) => {
+      if (observer) observer.disconnect();
+      if (timer) clearTimeout(timer);
+    };
+
+    const observer = new MutationObserver(() => {
+      if (settled) return;
+      const hasInput = targetNode.querySelector('input[type="file"]:not(:disabled)');
+      if (!hasInput) return;
+
+      // Small frame delay so React finishes attaching onChange listeners
+      setTimeout(() => {
+        if (settled) return;
+        const res = injectFilesIntoActiveTool(incomingFiles);
+        if (res.ok || res.reason === 'wrong-type') {
+          settled = true;
+          cleanup(observer, timer);
+          resolve(res);
+        }
+      }, 60);
+    });
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup(observer, null);
+      resolve({ ok: false, reason: 'timeout' });
+    }, timeoutMs);
+
+    observer.observe(targetNode, { childList: true, subtree: true });
+  });
+}
+
 export default function GlobalFileDropAndPaste({ activeTab }) {
   const [isDragging, setIsDragging] = useState(false);
-  const [toastMsg, setToastMsg] = useState(null); // { text, type: 'success' | 'warning' }
+  const [toastMsg, setToastMsg] = useState(null);
   const dragDepthRef = useRef(0);
   const toastTimerRef = useRef(null);
 
@@ -76,7 +119,6 @@ export default function GlobalFileDropAndPaste({ activeTab }) {
   };
 
   useEffect(() => {
-    // Only intercept window drop/paste when inside a specific tool (not on the home card grid)
     if (!activeTab) {
       setIsDragging(false);
       dragDepthRef.current = 0;
@@ -128,7 +170,6 @@ export default function GlobalFileDropAndPaste({ activeTab }) {
     };
 
     const handlePaste = (e) => {
-      // Allow normal text pasting inside text/search/textarea inputs
       const activeEl = document.activeElement;
       const isTextTyping =
         activeEl &&
@@ -148,7 +189,6 @@ export default function GlobalFileDropAndPaste({ activeTab }) {
         if (item.kind === 'file') {
           const rawFile = item.getAsFile();
           if (rawFile) {
-            // Give raw clipboard screenshots a clean timestamped filename if unnamed
             if (!rawFile.name || rawFile.name === 'image.png') {
               const ext = (rawFile.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
               const namedFile = new File(
@@ -195,7 +235,6 @@ export default function GlobalFileDropAndPaste({ activeTab }) {
 
   return (
     <>
-      {/* Full-Screen Drag & Drop Overlay */}
       {isDragging && (
         <div
           className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4"
@@ -226,7 +265,6 @@ export default function GlobalFileDropAndPaste({ activeTab }) {
         </div>
       )}
 
-      {/* Subtle Bottom Toast Notification on Drop / Ctrl+V Paste */}
       {toastMsg && (
         <div
           className="position-fixed bottom-0 start-50 translate-middle-x mb-4 px-4 py-2 rounded-pill shadow-lg d-flex align-items-center gap-2 small fw-semibold"

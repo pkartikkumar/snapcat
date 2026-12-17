@@ -88,7 +88,7 @@ export default function InstallAppButton() {
         onClick={handleInstallClick}
         title={isInstalled ? 'SnapCat App Installed' : 'Install SnapCat App'}
         aria-label={isInstalled ? 'SnapCat App Installed' : 'Install SnapCat App'}
-        className="btn btn-sm btn-snapcat rounded-pill px-2 px-sm-3 py-1 fw-semibold d-flex align-items-center justify-content-center gap-1 text-nowrap"
+        className="btn btn-sm btn-snapcat snapcat-install-btn rounded-pill px-2 px-sm-3 py-1 fw-semibold d-flex align-items-center justify-content-center gap-1 text-nowrap"
         style={{ fontSize: '0.74rem', height: '32px' }}
       >
         <i className={`bi ${isInstalled ? 'bi-check-circle-fill' : 'bi-download'}`}></i>

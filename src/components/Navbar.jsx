@@ -10,11 +10,16 @@ export default function Navbar({
   onHomeClick,
   activeTab,
   onSelectTab,
+  onOpenSearch,
   toolCards = [],
   pdfmanTools = [],
 }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -42,12 +47,27 @@ export default function Navbar({
 
   return (
     <>
+      <style>{`
+        @media (max-width: 575.98px) {
+          .snapcat-nav-pill-btn {
+            padding: 4px 8px !important;
+            font-size: 0.72rem !important;
+            line-height: 1.2 !important;
+          }
+          .snapcat-install-btn {
+            padding: 4px 9px !important;
+            font-size: 0.72rem !important;
+            height: 30px !important;
+          }
+        }
+      `}</style>
+
       <nav className="navbar border-bottom sticky-top bg-body shadow-sm py-2">
         <div className="container d-flex align-items-center justify-content-between flex-nowrap gap-1 gap-sm-2 gap-md-3 px-2 px-sm-3">
-          {/* Left: Brand + Suite Switcher (Single Row) */}
-          <div className="d-flex align-items-center flex-nowrap gap-1 gap-sm-2 gap-md-3 min-w-0">
+          {/* Left: Brand + Suite Switcher (Single Row, No Overlap) */}
+          <div className="d-flex align-items-center flex-nowrap gap-1 gap-sm-2 gap-md-3 flex-shrink-0">
             <a
-              className="navbar-brand d-flex align-items-center gap-1 gap-sm-2 fw-bold mb-0 me-0 me-sm-1 text-nowrap flex-shrink-0"
+              className="navbar-brand d-flex align-items-center gap-1 gap-sm-2 fw-bold mb-0 me-0 me-sm-1 text-nowrap flex-shrink-0 py-0"
               href="/"
               onClick={(e) => {
                 e.preventDefault();
@@ -59,7 +79,7 @@ export default function Navbar({
                 src={theme === 'dark' ? brandLogoDark : brandLogoLight}
                 alt="SnapCat Logo"
                 className="img-fluid"
-                style={{ height: '28px', width: '28px', objectFit: 'contain' }}
+                style={{ height: '26px', width: '26px', objectFit: 'contain' }}
               />
               <span className="fs-5 fs-md-4 text-body d-none d-sm-inline">
                 Snap<span style={{ color: 'var(--primary-orange)' }}>Cat</span>
@@ -74,7 +94,7 @@ export default function Navbar({
                   e.preventDefault();
                   if (onHomeClick) onHomeClick();
                 }}
-                className={`btn btn-sm rounded-pill px-2 px-sm-3 py-1 fw-semibold border-0 text-nowrap ${
+                className={`btn btn-sm rounded-pill px-2 px-sm-3 py-1 fw-semibold border-0 text-nowrap snapcat-nav-pill-btn ${
                   !isPdfManContext ? 'btn-snapcat text-white shadow-sm' : 'text-body'
                 }`}
                 style={{ fontSize: '0.74rem' }}
@@ -90,7 +110,7 @@ export default function Navbar({
                   e.preventDefault();
                   onSelectTab(TABS.PDFMAN);
                 }}
-                className={`btn btn-sm rounded-pill px-2 px-sm-3 py-1 fw-semibold border-0 d-flex align-items-center gap-1 text-nowrap ${
+                className={`btn btn-sm rounded-pill px-2 px-sm-3 py-1 fw-semibold border-0 d-flex align-items-center gap-1 text-nowrap snapcat-nav-pill-btn ${
                   isPdfManContext ? 'btn-danger text-white shadow-sm' : 'text-body'
                 }`}
                 style={{ fontSize: '0.74rem' }}
@@ -112,9 +132,9 @@ export default function Navbar({
 
             {/* Active Tool Indicator & Switcher Dropdown (Desktop lg+) */}
             {activeTab && activeTab !== TABS.PDFMAN && (
-              <div className="d-none d-lg-flex align-items-center gap-1.5 ps-2 border-start" ref={dropdownRef}>
+              <div className="d-none d-lg-flex align-items-center gap-2 ps-2 border-start" ref={dropdownRef}>
                 <span
-                  className={`badge rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-1.5 ${
+                  className={`badge rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-1 ${
                     isPdfManContext ? 'bg-danger text-white' : 'btn-snapcat'
                   }`}
                 >
@@ -126,7 +146,7 @@ export default function Navbar({
                   <button
                     type="button"
                     onClick={() => setDropdownOpen((prev) => !prev)}
-                    className="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1.5 d-flex align-items-center gap-1"
+                    className="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 d-flex align-items-center gap-1"
                     title="Switch to another tool"
                     aria-expanded={dropdownOpen}
                   >
@@ -159,7 +179,7 @@ export default function Navbar({
                             onSelectTab(tool.id);
                             setDropdownOpen(false);
                           }}
-                          className="dropdown-item d-flex align-items-center gap-2.5 px-3 py-2 small text-body"
+                          className="dropdown-item d-flex align-items-center gap-2 px-3 py-2 small text-body"
                           style={{ cursor: 'pointer' }}
                         >
                           <i className={`bi ${tool.icon}`} style={{ color: tool.iconColor, width: '18px' }}></i>
@@ -192,8 +212,35 @@ export default function Navbar({
             )}
           </div>
 
-          {/* Right Actions: Install App + Privacy Badge + Theme Toggle */}
-          <div className="d-flex align-items-center flex-nowrap gap-1 gap-sm-2 gap-md-3 flex-shrink-0">
+          {/* Right Actions: Search + Install App + Privacy Badge + Theme Toggle */}
+          <div className="d-flex align-items-center flex-nowrap gap-1 gap-sm-2 flex-shrink-0">
+            {onOpenSearch && (
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                title={`Search tools (${isMac ? '⌘K' : 'Ctrl+K'})`}
+                aria-label="Search tools"
+                className={`btn btn-sm btn-outline-secondary rounded-pill align-items-center justify-content-center gap-2 px-2 px-md-3 flex-shrink-0 ${
+                  activeTab === null ? 'd-none d-md-flex' : 'd-flex'
+                }`}
+                style={{
+                  height: '30px',
+                  minWidth: '30px',
+                  fontSize: '0.76rem',
+                  borderColor: 'var(--bs-border-color)',
+                }}
+              >
+                <i className="bi bi-search"></i>
+                <span className="d-none d-md-inline text-secondary">Search...</span>
+                <kbd
+                  className="d-none d-md-inline px-1 py-0 rounded bg-body-tertiary border text-secondary"
+                  style={{ fontSize: '0.66rem' }}
+                >
+                  {isMac ? '⌘K' : 'Ctrl K'}
+                </kbd>
+              </button>
+            )}
+
             <InstallAppButton />
 
             <div className="d-none d-xl-flex align-items-center gap-2 badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
@@ -204,22 +251,21 @@ export default function Navbar({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="btn btn-outline-secondary border-0 rounded-circle d-flex align-items-center justify-content-center p-1 p-sm-2 flex-shrink-0"
+              className="btn btn-outline-secondary border-0 rounded-circle d-flex align-items-center justify-content-center p-1 flex-shrink-0"
               title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
               aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
-              style={{ width: '34px', height: '34px' }}
+              style={{ width: '30px', height: '30px' }}
             >
               {theme === 'dark' ? (
-                <i className="bi bi-sun-fill text-warning fs-6 fs-sm-5"></i>
+                <i className="bi bi-sun-fill text-warning fs-6"></i>
               ) : (
-                <i className="bi bi-moon-stars-fill text-secondary fs-6 fs-sm-5"></i>
+                <i className="bi bi-moon-stars-fill text-secondary fs-6"></i>
               )}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Dismissible Browser Install Alert Banner */}
       <InstallAppAlert />
     </>
   );

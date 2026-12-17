@@ -1,9 +1,12 @@
-import React, { useState, useEffect, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { TABS } from './constants/toolConfig';
 import { PDFMAN_TOOLS } from './constants/pdfmanTools';
 import GlobalFileDropAndPaste from './components/GlobalFileDropAndPaste';
+import CommandSearchModal from './components/CommandSearchModal';
+import IncomingFilesHandler from './components/IncomingFilesHandler';
+import PwaUpdatePrompt from './components/PwaUpdatePrompt';
 
 const ConvertTool = React.lazy(() => import('./tools/ConvertTool'));
 const TransparentTool = React.lazy(() => import('./tools/TransparentTool'));
@@ -335,10 +338,35 @@ const TOOL_CARDS = [
   },
 ];
 
+// Deduplicated unified catalog for Ctrl+K search & Pinned Favorites across both suites
+const ALL_SEARCHABLE_TOOLS = [
+  ...TOOL_CARDS.map((t) => ({
+    ...t,
+    suite: t.id === TABS.PDFMAN ? 'pdfman' : 'image',
+  })),
+  ...PDFMAN_TOOLS.filter((pt) => pt.ready && !TOOL_CARDS.some((tc) => tc.id === pt.id)).map((pt) => ({
+    ...pt,
+    suite: 'pdfman',
+  })),
+];
+
 const ALL_ROUTE_META = [
   ...TOOL_CARDS,
   ...PDFMAN_TOOLS.filter((pt) => !TOOL_CARDS.some((tc) => tc.id === pt.id)),
 ];
+
+const FAVORITES_STORAGE_KEY = 'snapcat_pinned_favorites';
+const RECENTS_STORAGE_KEY = 'snapcat_recent_tools';
+
+const readStoredIds = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
 
 const validTabValues = Object.values(TABS);
 
@@ -366,7 +394,14 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(getTabFromLocation);
   const [imageCategory, setImageCategory] = useState('All');
   const [switchOpen, setSwitchOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [favorites, setFavorites] = useState(() => readStoredIds(FAVORITES_STORAGE_KEY));
+  const [recentIds, setRecentIds] = useState(() => readStoredIds(RECENTS_STORAGE_KEY));
   const switchDropdownRef = useRef(null);
+
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /mac|iphone|ipad|ipod/i.test(navigator.userAgent);
 
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('snapcat_theme');
@@ -379,6 +414,42 @@ export default function App() {
     localStorage.setItem('snapcat_theme', theme);
   }, [theme]);
 
+  // Persist Pinned Favorites
+  useEffect(() => {
+    try {
+      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [favorites]);
+
+  // Persist Recently Used Tools
+  useEffect(() => {
+    try {
+      localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify(recentIds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [recentIds]);
+
+  // Global Ctrl+K / Cmd+K shortcut to open/toggle Instant Search
+  useEffect(() => {
+    const handleGlobalShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalShortcut);
+    return () => window.removeEventListener('keydown', handleGlobalShortcut);
+  }, []);
+
+  const toggleFavorite = (toolId) => {
+    setFavorites((prev) =>
+      prev.includes(toolId) ? prev.filter((id) => id !== toolId) : [toolId, ...prev]
+    );
+  };
+
   const navigateToTab = (tabId) => {
     const targetPath = tabId ? `/${tabId}` : '/';
     if (window.location.pathname !== targetPath || window.location.hash) {
@@ -386,6 +457,8 @@ export default function App() {
     }
     if (!tabId) {
       setImageCategory('All');
+    } else if (tabId !== TABS.PDFMAN) {
+      setRecentIds((prev) => [tabId, ...prev.filter((id) => id !== tabId)].slice(0, 6));
     }
     setActiveTab(tabId);
     setSwitchOpen(false);
@@ -494,15 +567,47 @@ export default function App() {
     (tool) => imageCategory === 'All' || tool.category === imageCategory
   );
 
+  const pinnedTools = useMemo(
+    () =>
+      favorites
+        .map((id) => ALL_SEARCHABLE_TOOLS.find((t) => t.id === id))
+        .filter(Boolean),
+    [favorites]
+  );
+
+  const isCurrentPinned = activeTab ? favorites.includes(activeTab) : false;
+
   return (
     <div className="d-flex flex-column min-vh-100">
       <GlobalFileDropAndPaste activeTab={activeTab} />
+
+      <IncomingFilesHandler
+        tools={ALL_SEARCHABLE_TOOLS}
+        favorites={favorites}
+        onSelectTool={(tabId) => navigateToTab(tabId)}
+      />
+
+      <PwaUpdatePrompt />
+      
+
+      <CommandSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        tools={ALL_SEARCHABLE_TOOLS}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+        recentIds={recentIds}
+        onSelectTool={(toolId) => navigateToTab(toolId)}
+        activeTab={activeTab}
+      />
+
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
         onHomeClick={() => navigateToTab(null)}
         activeTab={activeTab}
         onSelectTab={(tabId) => navigateToTab(tabId)}
+        onOpenSearch={() => setSearchOpen(true)}
         toolCards={TOOL_CARDS}
         pdfmanTools={PDFMAN_TOOLS}
       />
@@ -514,9 +619,83 @@ export default function App() {
               <h1 className="fw-bolder mb-2 text-body display-6">
                 Every tool you need to work with images in <span style={{ color: 'var(--primary-orange)' }}>one place</span>
               </h1>
-              <p className="text-secondary mx-auto mb-4" style={{ maxWidth: '680px' }}>
+              <p className="text-secondary mx-auto mb-3" style={{ maxWidth: '680px' }}>
                 Every tool 100% free, private, and running directly in your browser. Zero file uploads, zero server tracking.
               </p>
+
+              {/* Inline Instant Search Trigger Bar */}
+              <div className="mx-auto mb-4" style={{ maxWidth: '520px' }}>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="w-100 d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-pill border bg-body shadow-sm text-secondary"
+                  style={{ cursor: 'pointer', fontSize: '0.88rem' }}
+                >
+                  <span
+                    className="d-flex align-items-center gap-2 text-truncate"
+                    style={{ minWidth: 0, flex: '1 1 0%', textAlign: 'left' }}
+                  >
+                    <i className="bi bi-search flex-shrink-0" style={{ color: 'var(--primary-orange)' }}></i>
+                    <span className="text-truncate d-inline d-sm-none">Search 40+ image &amp; PDF tools...</span>
+                    <span className="text-truncate d-none d-sm-inline">Search 40+ image &amp; PDF tools (5KB, passport, merge)...</span>
+                  </span>
+                  <kbd
+                    className="d-none d-sm-inline px-2 py-0 rounded bg-body-tertiary border text-secondary flex-shrink-0"
+                    style={{ fontSize: '0.72rem' }}
+                  >
+                    {isMac ? '⌘K' : 'Ctrl K'}
+                  </kbd>
+                </button>
+              </div>
+
+              {/* Pinned Favorites Quick-Access Strip */}
+              {pinnedTools.length > 0 && (
+                <div className="mb-4 p-3 rounded-4 bg-body border shadow-sm text-start">
+                  <div className="d-flex align-items-center justify-content-between mb-2">
+                    <span className="small fw-bold text-body d-flex align-items-center gap-1.5">
+                      <i className="bi bi-star-fill text-warning"></i>
+                      <span>Pinned Favorites</span>
+                    </span>
+                    <span className="text-secondary" style={{ fontSize: '0.72rem' }}>
+                      Saved locally on your device
+                    </span>
+                  </div>
+
+                  <div className="d-flex flex-wrap gap-2">
+                    {pinnedTools.map((tool) => (
+                      <div
+                        key={tool.id}
+                        className="d-inline-flex align-items-center rounded-pill border bg-body-tertiary pe-1"
+                      >
+                        <a
+                          href={`/${tool.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateToTab(tool.id);
+                          }}
+                          className="d-inline-flex align-items-center gap-1.5 px-3 py-1.5 text-decoration-none text-body small fw-semibold"
+                        >
+                          <i
+                            className={`bi ${tool.icon}`}
+                            style={{ color: tool.iconColor || '#f97316' }}
+                          ></i>
+                          <span>{tool.title}</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => toggleFavorite(tool.id)}
+                          title={`Unpin ${tool.title}`}
+                          aria-label={`Unpin ${tool.title}`}
+                          className="btn btn-sm border-0 rounded-circle text-secondary p-0 d-inline-flex align-items-center justify-content-center"
+                          style={{ width: '24px', height: '24px' }}
+                        >
+                          <i className="bi bi-x"></i>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Category Filter Pills (Matches PDFMan Hub) */}
               <div className="d-flex flex-wrap justify-content-center gap-2">
@@ -545,51 +724,76 @@ export default function App() {
             </div>
 
             <div className="row g-4">
-              {filteredToolCards.map((tool) => (
-                <div key={tool.id} className="col-12 col-sm-6 col-lg-4">
-                  <a
-                    href={`/${tool.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateToTab(tool.id);
-                    }}
-                    className="card h-100 border-0 bg-body shadow-sm rounded-4 p-4 tool-card position-relative text-decoration-none"
-                    style={{
-                      cursor: 'pointer',
-                      border: '1px solid var(--bs-border-color-translucent)',
-                    }}
-                  >
-                    {tool.badge && (
-                      <span
-                        className="badge position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill"
-                        style={{
-                          backgroundColor: 'rgba(249, 115, 22, 0.12)',
-                          color: 'var(--primary-orange)',
-                          fontSize: '0.72rem',
-                          fontWeight: 600,
-                        }}
-                      >
-                        {tool.badge}
-                      </span>
-                    )}
-
-                    <div
-                      className="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+              {filteredToolCards.map((tool) => {
+                const isPinned = favorites.includes(tool.id);
+                return (
+                  <div key={tool.id} className="col-12 col-sm-6 col-lg-4">
+                    <a
+                      href={`/${tool.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToTab(tool.id);
+                      }}
+                      className="card h-100 border-0 bg-body shadow-sm rounded-4 p-4 tool-card position-relative text-decoration-none"
                       style={{
-                        width: '56px',
-                        height: '56px',
-                        backgroundColor: `${tool.iconColor || '#f97316'}15`,
-                        color: tool.iconColor || '#f97316',
+                        cursor: 'pointer',
+                        border: '1px solid var(--bs-border-color-translucent)',
                       }}
                     >
-                      <i className={`bi ${tool.icon} fs-3`}></i>
-                    </div>
+                      {/* Top-Right: Optional Badge + Pin Favorite Star */}
+                      <div className="position-absolute top-0 end-0 m-3 d-flex align-items-center gap-1.5">
+                        {tool.badge && (
+                          <span
+                            className="badge px-2.5 py-1 rounded-pill"
+                            style={{
+                              backgroundColor: 'rgba(249, 115, 22, 0.12)',
+                              color: 'var(--primary-orange)',
+                              fontSize: '0.72rem',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {tool.badge}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleFavorite(tool.id);
+                          }}
+                          title={isPinned ? 'Unpin from Favorites' : 'Pin to Favorites'}
+                          aria-label={isPinned ? `Unpin ${tool.title}` : `Pin ${tool.title}`}
+                          className="btn btn-sm border-0 rounded-circle p-0 d-inline-flex align-items-center justify-content-center"
+                          style={{
+                            width: '28px',
+                            height: '28px',
+                            color: isPinned ? '#f59e0b' : 'var(--bs-secondary-color)',
+                            backgroundColor: isPinned ? 'rgba(245, 158, 11, 0.14)' : 'transparent',
+                          }}
+                        >
+                          <i className={`bi ${isPinned ? 'bi-star-fill' : 'bi-star'} small`}></i>
+                        </button>
+                      </div>
 
-                    <h2 className="h5 fw-bold mb-2 text-body">{tool.title}</h2>
-                    <p className="text-secondary small mb-0 flex-grow-1">{tool.desc}</p>
-                  </a>
-                </div>
-              ))}
+                      <div
+                        className="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                        style={{
+                          width: '56px',
+                          height: '56px',
+                          backgroundColor: `${tool.iconColor || '#f97316'}15`,
+                          color: tool.iconColor || '#f97316',
+                        }}
+                      >
+                        <i className={`bi ${tool.icon} fs-3`}></i>
+                      </div>
+
+                      <h2 className="h5 fw-bold mb-2 text-body">{tool.title}</h2>
+                      <p className="text-secondary small mb-0 flex-grow-1">{tool.desc}</p>
+                    </a>
+                  </div>
+                );
+              })}
             </div>
 
             <section className="mt-5 pt-5 border-top">
@@ -638,11 +842,11 @@ export default function App() {
           </>
         ) : activeTab === TABS.PDFMAN ? (
           <Suspense fallback={<div className="text-center py-5 text-secondary">Loading PDFMan...</div>}>
-            <PdfManHub onSelectTool={(toolId) => navigateToTab(toolId)} />
+            <PdfManHub onSelectTool={(toolId) => navigateToTab(toolId)} favorites={favorites} onToggleFavorite={toggleFavorite} />
           </Suspense>
         ) : (
           <div>
-            <div className="d-flex align-items-center justify-content-between mb-4">
+            <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
               <a
                 href={isPdfManTool ? `/${TABS.PDFMAN}` : '/'}
                 onClick={(e) => {
@@ -656,6 +860,18 @@ export default function App() {
               </a>
 
               <div className="d-flex align-items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleFavorite(activeTab)}
+                  className={`btn btn-sm rounded-pill px-3 d-flex align-items-center gap-1.5 ${
+                    isCurrentPinned ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary'
+                  }`}
+                  title={isCurrentPinned ? 'Unpin from Favorites' : 'Pin to Favorites'}
+                >
+                  <i className={`bi ${isCurrentPinned ? 'bi-star-fill' : 'bi-star'}`}></i>
+                  <span className="d-none d-sm-inline">{isCurrentPinned ? 'Pinned' : 'Pin'}</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={handleClipboardButtonClick}
