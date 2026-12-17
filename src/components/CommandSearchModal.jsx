@@ -44,6 +44,7 @@ const TOOL_KEYWORDS = {
   [TABS.ORGANIZE_PDF]: 'reorder sort rotate delete pages pdf',
   [TABS.WATERMARK_PDF]: 'stamp text page numbers pdf',
   [TABS.PROTECT_PDF]: 'password lock encrypt secure pdf',
+  [TABS.UNLOCK_PDF]: 'remove password decrypt unprotect open aadhaar pan bank statement restrictions owner lock',
 };
 
 const POPULAR_IDS = [

@@ -120,6 +120,14 @@ const ROUTES = [
     body: 'Lock confidential PDF documents with password encryption and granular print, copy, and edit restrictions directly inside your browser without uploading files.',
   },
   {
+    slug: 'unlock-pdf',
+    title: 'Unlock PDF Online Free — Remove PDF Password & Restrictions Locally (No Upload) — SnapCat',
+    description:
+      'Remove open passwords from e-Aadhaar, PAN & bank PDFs or auto-strip print/copy locks locally.',
+    h1: 'Unlock PDF — Remove Password & Restrictions Locally in Browser',
+    body: 'Access password-protected PDF documents by removing open passwords or auto-stripping print/copy locks directly inside your browser without uploading files.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

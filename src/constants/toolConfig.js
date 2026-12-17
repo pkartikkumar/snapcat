@@ -47,6 +47,7 @@ export const TABS = {
   PPT_TO_PDF: 'ppt-to-pdf',
   WATERMARK_PDF: 'watermark-pdf',
   PROTECT_PDF: 'protect-pdf',
+  UNLOCK_PDF: 'unlock-pdf',
 };
 
 export const ACCEPTED_IMAGE_TYPES = [

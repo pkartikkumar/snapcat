@@ -164,4 +164,15 @@ export const PDFMAN_TOOLS = [
     seoTitle: 'Password Protect PDF Online Free — Client-Side Encryption',
     ready: true,
   },
+  {
+    id: TABS.UNLOCK_PDF,
+    category: 'security',
+    title: 'Unlock PDF',
+    desc: 'Remove open passwords from e-Aadhaar, PAN & bank PDFs or auto-strip print/copy locks locally.',
+    icon: 'bi-unlock-fill',
+    iconColor: '#16a34a',
+    badge: 'New',
+    seoTitle: 'Unlock PDF Online Free — Remove PDF Password & Restrictions Locally (No Upload)',
+    ready: true,
+  },
 ];

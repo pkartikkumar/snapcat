@@ -50,6 +50,7 @@ const MockupPlacerTool = React.lazy(() => import('./tools/MockupPlacerTool'));
 const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
 const VisualCryptoTool = React.lazy(() => import('./tools/VisualCryptoTool'));
 const UltraHdrGlowTool = React.lazy(() => import('./tools/UltraHdrGlowTool'));
+const UnlockPdfTool = React.lazy(() => import('./tools/UnlockPdfTool'));
 
 const IMAGE_CATEGORIES = [
   'All',
@@ -972,6 +973,7 @@ export default function App() {
                 {activeTab === TABS.ORGANIZE_PDF && <OrganizePdfTool />}
                 {activeTab === TABS.WATERMARK_PDF && <WatermarkPdfTool />}
                 {activeTab === TABS.PROTECT_PDF && <ProtectPdfTool />}
+                {activeTab === TABS.UNLOCK_PDF && <UnlockPdfTool />}
                 {activeTab === TABS.UPSCALE && <UpscaleTool />}
                 {activeTab === TABS.MAGIC_ERASER && <MagicEraserTool />}
                 {activeTab === TABS.RESIZE && <ResizeTool />}
