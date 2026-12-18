@@ -96,7 +96,7 @@ export default defineConfig({
       workbox: {
         importScripts: ['/sw-share-target.js'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,wasm,woff2}'],
-        globIgnores: ['**/sw-share-target.js'],
+        globIgnores: ['**/sw-share-target.js', '**/embedpdf*.wasm'],
         maximumFileSizeToCacheInBytes: 35 * 1024 * 1024,
         navigateFallback: '/index.html',
         runtimeCaching: [

@@ -51,6 +51,7 @@ const PhotoOrigamiTool = React.lazy(() => import('./tools/PhotoOrigamiTool'));
 const VisualCryptoTool = React.lazy(() => import('./tools/VisualCryptoTool'));
 const UltraHdrGlowTool = React.lazy(() => import('./tools/UltraHdrGlowTool'));
 const UnlockPdfTool = React.lazy(() => import('./tools/UnlockPdfTool'));
+const PdfEditorTool = React.lazy(() => import('./tools/PdfEditorTool'));
 
 const IMAGE_CATEGORIES = [
   'All',
@@ -1000,6 +1001,7 @@ export default function App() {
                 {activeTab === TABS.PHOTO_ORIGAMI && <PhotoOrigamiTool />}
                 {activeTab === TABS.VISUAL_CRYPTO && <VisualCryptoTool />}
                 {activeTab === TABS.ULTRA_HDR_GLOW && <UltraHdrGlowTool />}
+                {activeTab === TABS.EDIT_PDF && <PdfEditorTool />}
               </Suspense>
             </div>
 

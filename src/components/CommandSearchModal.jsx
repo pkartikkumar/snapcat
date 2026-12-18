@@ -45,6 +45,7 @@ const TOOL_KEYWORDS = {
   [TABS.WATERMARK_PDF]: 'stamp text page numbers pdf',
   [TABS.PROTECT_PDF]: 'password lock encrypt secure pdf',
   [TABS.UNLOCK_PDF]: 'remove password decrypt unprotect open aadhaar pan bank statement restrictions owner lock',
+  [TABS.EDIT_PDF]: 'edit text modify typo replace redact remove words pdf editor adobe alternative',
 };
 
 const POPULAR_IDS = [

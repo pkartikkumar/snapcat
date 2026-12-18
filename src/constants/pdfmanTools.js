@@ -175,4 +175,15 @@ export const PDFMAN_TOOLS = [
     seoTitle: 'Unlock PDF Online Free — Remove PDF Password & Restrictions Locally (No Upload)',
     ready: true,
   },
+  {
+    id: TABS.EDIT_PDF,
+    category: 'edit',
+    title: 'Edit PDF',
+    desc: 'Click existing text to edit in place, add new text, and permanently redact sensitive words locally.',
+    icon: 'bi-pencil-square',
+    iconColor: '#2563eb',
+    badge: 'Beta',
+    seoTitle: 'Free PDF Editor Online — Edit Text & Redact Permanently in Browser (No Upload)',
+    ready: true,
+  },
 ];

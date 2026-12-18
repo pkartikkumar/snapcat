@@ -128,6 +128,14 @@ const ROUTES = [
     body: 'Access password-protected PDF documents by removing open passwords or auto-stripping print/copy locks directly inside your browser without uploading files.',
   },
   {
+    slug: 'edit-pdf',
+    title: 'Free PDF Editor Online — Edit Text & Redact Permanently in Browser (No Upload) — SnapCat',
+    description:
+      'Edit existing text, add new text, and permanently redact sensitive words directly in your browser without uploading files.',
+    h1: 'Edit PDF — Free In-Browser Text Editing & Redaction',
+    body: 'Modify existing text, add new text, and permanently redact sensitive information from PDF documents directly inside your browser with zero server uploads.',
+  },
+  {
     slug: 'compress-pdf',
     title: 'Free PDF Compressor Online — Reduce PDF Size in KB (No Upload) — SnapCat',
     description:

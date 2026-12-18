@@ -48,6 +48,7 @@ export const TABS = {
   WATERMARK_PDF: 'watermark-pdf',
   PROTECT_PDF: 'protect-pdf',
   UNLOCK_PDF: 'unlock-pdf',
+  EDIT_PDF: 'edit-pdf',
 };
 
 export const ACCEPTED_IMAGE_TYPES = [
