@@ -189,7 +189,7 @@ export default function Navbar({
                       >
                         {isPdfManContext ? 'PDFMan Tools' : 'Image Tools'}
                       </div>
-                      {otherTools.slice(0, 10).map((tool) => (
+                     {otherTools.slice(0, 10).map((tool) => (
                         <a
                           key={tool.id}
                           href={`/${tool.id}`}
@@ -201,7 +201,15 @@ export default function Navbar({
                           className="dropdown-item d-flex align-items-center gap-2 px-3 py-2 small text-body"
                           style={{ cursor: 'pointer' }}
                         >
-                          <i className={`bi ${tool.icon}`} style={{ color: tool.iconColor, width: '18px' }}></i>
+                          {tool.iconImg ? (
+                            <img
+                              src={tool.iconImg}
+                              alt=""
+                              style={{ width: '18px', height: '18px', objectFit: 'contain', flexShrink: 0 }}
+                            />
+                          ) : (
+                            <i className={`bi ${tool.icon}`} style={{ color: tool.iconColor, width: '18px' }}></i>
+                          )}
                           <span>{tool.title}</span>
                         </a>
                       ))}

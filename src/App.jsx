@@ -7,6 +7,7 @@ import GlobalFileDropAndPaste from './components/GlobalFileDropAndPaste';
 import CommandSearchModal from './components/CommandSearchModal';
 import IncomingFilesHandler from './components/IncomingFilesHandler';
 import PwaUpdatePrompt from './components/PwaUpdatePrompt';
+import pdfManLogo from './assets/image/pdfMan_logo.png';
 
 const ConvertTool = React.lazy(() => import('./tools/ConvertTool'));
 const TransparentTool = React.lazy(() => import('./tools/TransparentTool'));
@@ -79,6 +80,7 @@ const TOOL_CARDS = [
     title: 'PDFMan Tools',
     desc: 'Merge, split, compress, and convert PDF to Word, Excel, PPT, Text & Images in-browser.',
     icon: 'bi-file-earmark-pdf-fill',
+    iconImg: pdfManLogo,
     badge: 'PDF Suite',
     iconColor: '#ef4444',
     seoTitle: 'PDFMan — Free Online PDF Tools (Merge, Split, Compress, Convert)',
@@ -677,10 +679,18 @@ export default function App() {
                           }}
                           className="d-inline-flex align-items-center gap-1.5 px-3 py-1.5 text-decoration-none text-body small fw-semibold"
                         >
-                          <i
-                            className={`bi ${tool.icon}`}
-                            style={{ color: tool.iconColor || '#f97316' }}
-                          ></i>
+                          {tool.iconImg ? (
+                            <img
+                              src={tool.iconImg}
+                              alt=""
+                              style={{ width: '16px', height: '16px', objectFit: 'contain' }}
+                            />
+                          ) : (
+                            <i
+                              className={`bi ${tool.icon}`}
+                              style={{ color: tool.iconColor || '#f97316' }}
+                            ></i>
+                          )}
                           <span>{tool.title}</span>
                         </a>
                         <button
@@ -779,15 +789,24 @@ export default function App() {
                       </div>
 
                       <div
-                        className="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                        className="rounded-3 d-inline-flex align-items-center justify-content-center mb-3 overflow-hidden"
                         style={{
                           width: '56px',
                           height: '56px',
-                          backgroundColor: `${tool.iconColor || '#f97316'}15`,
+                          backgroundColor: tool.iconImg ? 'transparent' : `${tool.iconColor || '#f97316'}15`,
                           color: tool.iconColor || '#f97316',
                         }}
                       >
-                        <i className={`bi ${tool.icon} fs-3`}></i>
+                        {tool.iconImg ? (
+                          <img
+                            src={tool.iconImg}
+                            alt={`${tool.title} Logo`}
+                            className="img-fluid"
+                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                          />
+                        ) : (
+                          <i className={`bi ${tool.icon} fs-3`}></i>
+                        )}
                       </div>
 
                       <h2 className="h5 fw-bold mb-2 text-body">{tool.title}</h2>
@@ -921,10 +940,18 @@ export default function App() {
                                 : 'text-body'
                             }`}
                           >
-                            <i
-                              className={`bi ${tool.icon}`}
-                              style={{ color: activeTab === tool.id ? '#ffffff' : tool.iconColor, width: '18px' }}
-                            ></i>
+                            {tool.iconImg ? (
+                              <img
+                                src={tool.iconImg}
+                                alt=""
+                                style={{ width: '18px', height: '18px', objectFit: 'contain' }}
+                              />
+                            ) : (
+                              <i
+                                className={`bi ${tool.icon}`}
+                                style={{ color: activeTab === tool.id ? '#ffffff' : tool.iconColor, width: '18px' }}
+                              ></i>
+                            )}
                             <span>{tool.title}</span>
                           </a>
                         </li>
