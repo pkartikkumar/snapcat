@@ -1039,7 +1039,11 @@ export default function App() {
         )}
       </main>
 
-      <Footer theme={theme} />
+      <Footer
+  theme={theme}
+  activeTab={activeTab}
+  pdfmanTools={PDFMAN_TOOLS}
+/>
     </div>
   );
 }

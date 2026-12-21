@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import brandLogoDark from '../assets/image/brand_logo_dark.png';
 import brandLogoLight from '../assets/image/brand_logo_light.png';
+import pdfManLogo from '../assets/image/pdfMan_logo.png';
 import { TABS } from '../constants/toolConfig';
 import InstallAppButton, { InstallAppAlert } from './InstallAppButton';
 
@@ -35,6 +36,12 @@ export default function Navbar({
     activeTab === TABS.PDFMAN ||
     (activeTab !== null && activeTab !== TABS.PDF && pdfmanTools.some((t) => t.id === activeTab));
 
+  const currentBrandLogo = isPdfManContext
+    ? pdfManLogo
+    : theme === 'dark'
+    ? brandLogoDark
+    : brandLogoLight;
+
   const currentSuiteList = isPdfManContext
     ? pdfmanTools.filter((t) => t.ready)
     : toolCards;
@@ -68,21 +75,33 @@ export default function Navbar({
           <div className="d-flex align-items-center flex-nowrap gap-1 gap-sm-2 gap-md-3 flex-shrink-0">
             <a
               className="navbar-brand d-flex align-items-center gap-1 gap-sm-2 fw-bold mb-0 me-0 me-sm-1 text-nowrap flex-shrink-0 py-0"
-              href="/"
+              href={isPdfManContext ? `/${TABS.PDFMAN}` : '/'}
               onClick={(e) => {
                 e.preventDefault();
-                if (onHomeClick) onHomeClick();
+                if (isPdfManContext) {
+                  onSelectTab(TABS.PDFMAN);
+                } else if (onHomeClick) {
+                  onHomeClick();
+                }
               }}
               style={{ cursor: 'pointer' }}
             >
               <img
-                src={theme === 'dark' ? brandLogoDark : brandLogoLight}
-                alt="SnapCat Logo"
+                src={currentBrandLogo}
+                alt={isPdfManContext ? 'PDFMan Logo' : 'SnapCat Logo'}
                 className="img-fluid"
-                style={{ height: '26px', width: '26px', objectFit: 'contain' }}
+                style={{ height: '35px', width: '35px', objectFit: 'contain' }}
               />
               <span className="fs-5 fs-md-4 text-body d-none d-sm-inline">
-                Snap<span style={{ color: 'var(--primary-orange)' }}>Cat</span>
+                {isPdfManContext ? (
+                  <>
+                    PDF<span className="text-danger">Man</span>
+                  </>
+                ) : (
+                  <>
+                    Snap<span style={{ color: 'var(--primary-orange)' }}>Cat</span>
+                  </>
+                )}
               </span>
             </a>
 

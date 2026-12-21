@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import brandLogoDark from '../assets/image/brand_logo_dark.png';
 import brandLogoLight from '../assets/image/brand_logo_light.png';
+import pdfManLogo from '../assets/image/pdfMan_logo.png';
 import donateQR from '../assets/image/donateQR.png';
+import { TABS } from '../constants/toolConfig';
 import { checkForSnapCatUpdate } from './PwaUpdatePrompt';
 
-export default function Footer({ theme }) {
+export default function Footer({ theme, activeTab = null, pdfmanTools = [] }) {
   const [showDonateModal, setShowDonateModal] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+
+  const isPdfManContext =
+    activeTab === TABS.PDFMAN ||
+    (activeTab !== null && activeTab !== TABS.PDF && pdfmanTools.some((t) => t.id === activeTab));
 
   const handleManualCheck = async () => {
     if (checkingUpdate) return;
@@ -26,7 +32,13 @@ export default function Footer({ theme }) {
     }
   };
 
-  const currentBrandLogo = theme === 'dark' ? brandLogoDark : brandLogoLight;
+  const currentBrandLogo = isPdfManContext
+    ? pdfManLogo
+    : theme === 'dark'
+    ? brandLogoDark
+    : brandLogoLight;
+
+  const brandName = isPdfManContext ? 'PDFMan' : 'SnapCat';
 
   return (
     <>
@@ -37,12 +49,26 @@ export default function Footer({ theme }) {
             <div className="d-flex align-items-center gap-2 text-center text-md-start">
               <img
                 src={currentBrandLogo}
-                alt="SnapCat Logo"
+                alt={`${brandName} Logo`}
                 className="img-fluid"
-                style={{ height: '32px' }}
+                style={{ height: '32px', width: '32px', objectFit: 'contain' }}
               />
-              <span className="fw-semibold text-body">SnapCat</span>
-              <span>— Fast, Free &amp; Private Image &amp; PDF Suite</span>
+              <span className="fw-semibold text-body">
+                {isPdfManContext ? (
+                  <>
+                    PDF<span className="text-danger">Man</span>
+                  </>
+                ) : (
+                  <>
+                    Snap<span style={{ color: 'var(--primary-orange)' }}>Cat</span>
+                  </>
+                )}
+              </span>
+              <span>
+                {isPdfManContext
+                  ? '— Fast, Free & Private PDF Suite by SnapCat'
+                  : '— Fast, Free & Private Image & PDF Suite'}
+              </span>
             </div>
 
             {/* Privacy Badges, Update Check & Donate Button */}
@@ -110,13 +136,13 @@ export default function Footer({ theme }) {
               <div className="text-center pt-4 pb-2 px-4">
                 <img
                   src={currentBrandLogo}
-                  alt="SnapCat Logo"
+                  alt={`${brandName} Logo`}
                   className="img-fluid mb-2"
                   style={{ height: '54px', objectFit: 'contain' }}
                 />
-                <h5 className="modal-title fw-bold text-body mb-1">Support SnapCat</h5>
+                <h5 className="modal-title fw-bold text-body mb-1">Support {brandName}</h5>
                 <p className="text-secondary small mb-0">
-                  Fast, 100% free &amp; running right in your browser. If SnapCat helped your workflow, consider scanning to support maintenance!
+                  Fast, 100% free &amp; running right in your browser. If {brandName} helped your workflow, consider scanning to support maintenance!
                 </p>
               </div>
 
