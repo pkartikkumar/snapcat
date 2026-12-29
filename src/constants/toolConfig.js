@@ -49,6 +49,7 @@ export const TABS = {
   PROTECT_PDF: 'protect-pdf',
   UNLOCK_PDF: 'unlock-pdf',
   EDIT_PDF: 'edit-pdf',
+  SPLIT_WORD: 'split-word',
 };
 
 export const ACCEPTED_IMAGE_TYPES = [

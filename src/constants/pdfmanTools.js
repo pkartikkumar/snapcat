@@ -186,4 +186,15 @@ export const PDFMAN_TOOLS = [
     seoTitle: 'Free PDF Editor Online — Edit Text & Redact Permanently in Browser (No Upload)',
     ready: true,
   },
+  {
+    id: TABS.SPLIT_WORD,
+    category: 'organize',
+    title: 'Split Word',
+    desc: 'Split .docx documents by page breaks, section breaks, saved markers, or headings locally.',
+    icon: 'bi-file-earmark-break-fill',
+    iconColor: '#2563eb',
+    badge: 'New',
+    seoTitle: 'Split Word (DOCX) Files Online Free — By Page Break, Section or Heading (No Upload)',
+    ready: true,
+  },
 ];

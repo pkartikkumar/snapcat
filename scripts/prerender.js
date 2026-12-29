@@ -144,6 +144,14 @@ const ROUTES = [
     body: 'Shrink large PDF documents, scanned certificates, and application forms down to strict KB limits directly on your device with zero server uploads.',
   },
   {
+    slug: 'split-word',
+    title: 'Split Word (DOCX) Files Online Free — By Page Break, Section or Heading (No Upload) — SnapCat',
+    description:
+      'Split Microsoft Word (.docx) files into separate documents by manual page breaks, section breaks, Word saved markers, headings, or paragraph count 100% locally in your browser with zero uploads.',
+    h1: 'Split Word — Separate DOCX Pages, Sections & Headings Locally in Browser',
+    body: 'Divide .docx files into independent Word documents by section breaks, manual page breaks, saved layout markers, or Heading 1–3 styles directly inside your browser without uploading sensitive files.',
+  },
+  {
     slug: 'compress',
     title: 'Free Image Compressor down to 5 KB & 20 KB — SnapCat',
     description:
