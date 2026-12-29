@@ -54,6 +54,7 @@ const UltraHdrGlowTool = React.lazy(() => import('./tools/UltraHdrGlowTool'));
 const UnlockPdfTool = React.lazy(() => import('./tools/UnlockPdfTool'));
 const PdfEditorTool = React.lazy(() => import('./tools/PdfEditorTool'));
 const SplitWordTool = React.lazy(() => import('./tools/SplitWordTool'));
+const MergeWordTool = React.lazy(() => import('./tools/MergeWordTool'));
 
 const IMAGE_CATEGORIES = [
   'All',
@@ -1031,6 +1032,7 @@ export default function App() {
                 {activeTab === TABS.ULTRA_HDR_GLOW && <UltraHdrGlowTool />}
                 {activeTab === TABS.EDIT_PDF && <PdfEditorTool />}
                 {activeTab === TABS.SPLIT_WORD && <SplitWordTool onNavigate={navigateToTab} />}
+                {activeTab === TABS.MERGE_WORD && <MergeWordTool onNavigate={navigateToTab} />}
               </Suspense>
             </div>
 

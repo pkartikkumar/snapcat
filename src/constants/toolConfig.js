@@ -50,6 +50,7 @@ export const TABS = {
   UNLOCK_PDF: 'unlock-pdf',
   EDIT_PDF: 'edit-pdf',
   SPLIT_WORD: 'split-word',
+  MERGE_WORD: 'merge-word',
 };
 
 export const ACCEPTED_IMAGE_TYPES = [

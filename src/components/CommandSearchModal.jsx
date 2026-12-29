@@ -46,6 +46,8 @@ const TOOL_KEYWORDS = {
   [TABS.PROTECT_PDF]: 'password lock encrypt secure pdf',
   [TABS.UNLOCK_PDF]: 'remove password decrypt unprotect open aadhaar pan bank statement restrictions owner lock',
   [TABS.EDIT_PDF]: 'edit text modify typo replace redact remove words pdf editor adobe alternative',
+  [TABS.SPLIT_WORD]: 'divide docx word document by page break section heading locally',
+  [TABS.MERGE_WORD]: 'combine docx word documents into one locally',
 };
 
 const POPULAR_IDS = [

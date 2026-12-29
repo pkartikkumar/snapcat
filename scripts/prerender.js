@@ -152,6 +152,14 @@ const ROUTES = [
     body: 'Divide .docx files into independent Word documents by section breaks, manual page breaks, saved layout markers, or Heading 1–3 styles directly inside your browser without uploading sensitive files.',
   },
   {
+    slug: 'merge-word',
+    title: 'Merge Word (DOCX) Files Online Free — Combine Documents in Browser (No Upload) — SnapCat',
+    description:
+      'Combine multiple Microsoft Word (.docx) documents into one file in your preferred order while preserving images, tables, lists, and section layouts 100% locally in your browser with zero uploads.',
+    h1: 'Merge Word — Combine Multiple DOCX Files Locally in Browser',
+    body: 'Join two or more .docx documents into a single Word file with New Section, Page Break, or Continuous modes directly inside your browser without uploading sensitive documents.',
+  },
+  {
     slug: 'compress',
     title: 'Free Image Compressor down to 5 KB & 20 KB — SnapCat',
     description:

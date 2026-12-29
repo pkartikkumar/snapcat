@@ -197,4 +197,15 @@ export const PDFMAN_TOOLS = [
     seoTitle: 'Split Word (DOCX) Files Online Free — By Page Break, Section or Heading (No Upload)',
     ready: true,
   },
+  {
+    id: TABS.MERGE_WORD,
+    category: 'organize',
+    title: 'Merge Word',
+    desc: 'Combine multiple .docx files in your preferred order while keeping images, tables & layouts locally.',
+    icon: 'bi-file-earmark-plus-fill',
+    iconColor: '#1d4ed8',
+    badge: 'New',
+    seoTitle: 'Merge Word (DOCX) Files Online Free — Combine Documents in Browser (No Upload)',
+    ready: true,
+  },
 ];
